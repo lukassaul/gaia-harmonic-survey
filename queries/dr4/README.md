@@ -11,4 +11,4 @@ Download results as CSV into `data/dr4/` using the same file stem (e.g. `01_map_
 | 04_crf4_qso_l4.sql | level 4 | ~3k | Reference-frame quasars |
 
 Columns were checked against the published DR4 gaia_source data model (2 Dec 2026). The `ap_class` and `gaia_crf4` column names are **unverified**; check them before running 03 and 04.
-If a job times out, add `WHERE source_id < 2305843009213693952` and `>=` (two halves of the sky) and run both. The sums merge exactly.
+If a job times out, add `WHERE source_id < 3458764513820540928` and `>=` (two halves of the sky) and run both. The sums merge exactly.
