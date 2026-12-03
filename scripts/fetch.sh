@@ -23,9 +23,10 @@ OUT="${2:-data/$REL/$(basename "${SQL%.sql}").csv}"
 mkdir -p "$(dirname "$OUT")" data
 touch "$JAR"
 
+echo "$(date +%H:%M)  submitting $SQL"
 QUERY=$(grep -v '^[[:space:]]*--' "$SQL")       # strip comment lines
 RESP=$(mktemp); HDR=$(mktemp)
-CODE=$(curl -s -b "$JAR" -D "$HDR" -o "$RESP" -w '%{http_code}' -X POST "$TAP/tap/async" \
+CODE=$(curl -s --max-time 300 --retry 3 --retry-delay 30 -b "$JAR" -D "$HDR" -o "$RESP" -w '%{http_code}' -X POST "$TAP/tap/async" \
   --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" \
   --data-urlencode "FORMAT=csv" --data-urlencode "PHASE=RUN" \
   --data-urlencode "QUERY=$QUERY")
@@ -40,7 +41,7 @@ fi
 echo "$(date -u +%FT%TZ)  $SQL  $JOB" | tee -a data/jobs.log
 
 while :; do
-  PHASE=$(curl -s -b "$JAR" "$JOB/phase")
+  PHASE=$(curl -s --max-time 60 -b "$JAR" "$JOB/phase" || echo "UNREACHABLE")
   case "$PHASE" in
     COMPLETED) break ;;
     ERROR|ABORTED) echo "$SQL: $PHASE"; curl -s -b "$JAR" "$JOB/error"; echo; exit 1 ;;
