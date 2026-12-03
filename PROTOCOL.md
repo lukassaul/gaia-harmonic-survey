@@ -2,6 +2,13 @@
 
 **Status: DRAFT.** The owner should edit this file, then commit it before any Gaia aggregate is downloaded. That commit's hash and date are the pre-registration. Changes made after data arrives go in the amendment log below, with a reason, and never by rewriting earlier sections.
 
+## 0. Framing (amended 2026-12-03)
+The survey is descriptive first. Every quantity in every bin is mapped and decomposed with the same battery
+(scalar $C_\ell$ or VSH S/T power, parity sectors, band-pass maps, local-outlier maps, cross-correlation of all
+maps per $\ell$ band). No object class is privileged. **What counts as "unexpected" is deliberately left undefined
+until the atlas has been produced and looked at.** Section 7 below is a provisional draft, to be revised (and the
+revision committed) before DR4 is opened.
+
 ## 1. Data
 - **Exploration:** Gaia DR3 (`gaiadr3.gaia_source`). Look at everything freely; end with a committed list of specific predictions.
 - **Confirmation:** Gaia DR4 (`gaiadr4.gaia_source`). Downloaded at the same time but kept **sealed** in `data/dr4/` until the prediction list is committed; then only those predictions are tested.
@@ -56,3 +63,4 @@ Comparison with known objects (catalogues of clusters, streams, dust maps, lens 
 ## Amendment log
 | Date | Commit | Change | Reason |
 |---|---|---|---|
+| 2026-12-03 | — | Added section 0: descriptive battery first; definition of "unexpected" deferred | Avoid hypothesis-driven drift (e.g. quasar focus) during exploration |
