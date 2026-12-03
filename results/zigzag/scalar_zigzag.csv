@@ -1,0 +1,175 @@
+map,t_raw_low,t_mask_low,t_clean_low,verdict_low,t_raw_high,t_mask_high,t_clean_high,verdict_high
+all | log density,2.84,2.27,2.48,none,3.51,5.26,5.56,UNEXPLAINED
+all | mean G,2.57,1.91,-0.73,none,5.2,4.32,-0.07,disc+scanning
+all | mean BP-RP,2.74,-0.9,-1.07,none,4.62,3.03,3.18,UNEXPLAINED
+all | scanning law (obs/src),3.17,3.19,0.0,disc+scanning,7.13,7.18,0.0,disc+scanning
+all | mean RUWE,0.87,0.9,1.16,none,3.54,3.85,5.34,UNEXPLAINED
+all | mean excess noise,2.84,2.67,2.64,none,5.02,5.98,5.89,UNEXPLAINED
+near all | log density,3.02,2.44,2.64,disc,1.97,5.3,5.7,UNEXPLAINED
+near all | mean parallax,1.48,2.67,2.8,none,3.32,5.86,6.26,UNEXPLAINED
+near all | mean G,2.87,1.15,0.96,none,3.77,4.18,3.9,UNEXPLAINED
+near all | mean BP-RP,2.13,-0.37,-0.9,none,2.6,1.4,1.66,none
+near all | PM dispersion,2.7,2.84,2.91,none,3.1,4.65,4.84,UNEXPLAINED
+near all | PM kurtosis,2.77,2.11,2.09,none,0.8,2.22,2.25,none
+near all | mean RUWE,0.98,1.41,1.64,none,3.95,4.89,4.66,UNEXPLAINED
+near all | mean excess noise,2.89,1.79,1.5,none,3.97,4.92,4.21,UNEXPLAINED
+near G<16 | log density,2.63,2.72,2.83,none,1.86,5.82,6.24,UNEXPLAINED
+near G<16 | mean parallax,2.32,2.69,2.8,none,1.9,5.17,5.45,UNEXPLAINED
+near G<16 | mean G,2.77,2.65,2.66,none,4.17,4.92,4.43,UNEXPLAINED
+near G<16 | mean BP-RP,2.44,3.08,3.1,UNEXPLAINED,0.46,6.33,6.41,UNEXPLAINED
+near G<16 | PM dispersion,2.3,2.56,2.6,none,3.27,4.34,4.36,UNEXPLAINED
+near G<16 | PM kurtosis,2.4,2.74,2.76,none,0.1,2.54,2.57,none
+near G<16 | mean RUWE,2.82,3.05,3.1,UNEXPLAINED,5.58,6.2,6.43,UNEXPLAINED
+near G<16 | mean excess noise,2.78,2.77,2.19,none,5.02,5.49,4.46,UNEXPLAINED
+near G16-18 | log density,2.94,2.5,2.62,none,1.84,5.32,5.92,UNEXPLAINED
+near G16-18 | mean parallax,2.62,2.59,2.72,none,0.3,4.91,5.32,UNEXPLAINED
+near G16-18 | mean G,1.45,2.56,2.55,none,0.07,1.11,1.21,none
+near G16-18 | mean BP-RP,2.29,2.87,2.99,none,-0.23,5.43,5.76,UNEXPLAINED
+near G16-18 | PM dispersion,2.26,2.88,2.9,none,1.98,4.15,4.34,UNEXPLAINED
+near G16-18 | PM kurtosis,2.38,2.72,2.65,none,-0.43,2.35,2.37,none
+near G16-18 | mean RUWE,0.33,1.01,1.01,none,0.22,3.0,3.13,UNEXPLAINED
+near G16-18 | mean excess noise,0.72,2.69,0.72,none,1.75,6.1,4.48,UNEXPLAINED
+near G18-20 | log density,2.85,2.41,2.53,none,0.74,5.28,5.78,UNEXPLAINED
+near G18-20 | mean parallax,1.98,2.53,2.68,none,-0.84,5.12,5.58,UNEXPLAINED
+near G18-20 | mean G,3.08,2.0,2.17,disc,1.0,3.91,4.35,UNEXPLAINED
+near G18-20 | mean BP-RP,2.46,1.37,1.2,none,1.7,1.9,1.82,none
+near G18-20 | PM dispersion,2.84,3.04,3.06,UNEXPLAINED,0.48,4.82,5.06,UNEXPLAINED
+near G18-20 | PM kurtosis,2.66,2.17,2.16,none,1.33,-0.31,-0.25,none
+near G18-20 | mean RUWE,1.11,0.39,0.59,none,1.42,2.4,2.09,none
+near G18-20 | mean excess noise,1.56,1.7,0.75,none,1.51,2.75,1.91,none
+near G>20 | log density,2.98,2.31,2.47,none,2.84,5.24,5.48,UNEXPLAINED
+near G>20 | mean parallax,1.85,3.05,3.0,UNEXPLAINED,4.86,6.47,6.54,UNEXPLAINED
+near G>20 | mean G,3.09,3.08,1.81,disc+scanning,6.51,6.64,6.42,UNEXPLAINED
+near G>20 | mean BP-RP,1.87,-1.37,-1.71,none,3.77,0.45,0.77,disc
+near G>20 | PM dispersion,2.63,2.91,2.98,none,0.75,5.1,5.33,UNEXPLAINED
+near G>20 | PM kurtosis,2.7,2.37,2.33,none,-0.33,-0.57,-0.56,none
+near G>20 | mean RUWE,0.33,1.7,1.98,none,5.2,4.41,4.13,UNEXPLAINED
+near G>20 | mean excess noise,1.9,2.6,2.37,none,4.01,2.67,2.27,disc
+near blue | log density,2.16,2.45,2.58,none,1.01,5.3,5.61,UNEXPLAINED
+near blue | mean parallax,2.88,2.7,2.74,none,-0.13,3.91,3.94,UNEXPLAINED
+near blue | mean G,3.0,0.28,0.22,disc,5.31,3.34,4.01,UNEXPLAINED
+near blue | mean BP-RP,2.57,1.79,1.9,none,2.47,2.56,2.56,none
+near blue | PM dispersion,1.57,2.46,2.62,none,0.21,3.15,3.39,UNEXPLAINED
+near blue | PM kurtosis,1.84,1.32,0.72,none,0.19,1.52,1.53,none
+near blue | mean RUWE,2.98,2.98,2.89,none,5.96,6.22,6.38,UNEXPLAINED
+near blue | mean excess noise,2.45,0.53,0.31,none,3.19,4.25,4.36,UNEXPLAINED
+near red | log density,3.12,2.24,2.36,disc,2.65,5.15,5.58,UNEXPLAINED
+near red | mean parallax,1.68,2.66,2.78,none,3.98,5.69,6.11,UNEXPLAINED
+near red | mean G,3.07,2.22,2.01,disc,3.75,4.89,4.77,UNEXPLAINED
+near red | mean BP-RP,1.13,2.01,1.92,none,3.22,4.42,4.54,UNEXPLAINED
+near red | PM dispersion,2.83,2.87,2.93,none,3.43,4.48,4.62,UNEXPLAINED
+near red | PM kurtosis,2.59,2.2,2.17,none,1.56,1.98,1.99,none
+near red | mean RUWE,0.71,0.78,1.21,none,2.93,4.57,4.22,UNEXPLAINED
+near red | mean excess noise,2.9,2.25,1.85,none,4.68,5.38,4.67,UNEXPLAINED
+mid all | log density,2.69,2.34,2.54,none,3.19,5.61,5.95,UNEXPLAINED
+mid all | mean parallax,2.85,0.66,0.8,none,5.09,5.74,5.78,UNEXPLAINED
+mid all | mean G,2.79,0.0,-0.72,none,3.49,0.04,-0.42,disc
+mid all | mean BP-RP,3.07,0.39,0.32,disc,4.78,2.79,2.87,disc
+mid all | PM dispersion,2.58,2.87,2.95,none,1.41,6.18,6.45,UNEXPLAINED
+mid all | PM kurtosis,2.19,-0.29,-0.4,none,-0.45,-0.61,-0.48,none
+mid all | mean RUWE,0.45,0.9,1.04,none,2.68,2.74,2.93,none
+mid all | mean excess noise,1.73,2.99,2.99,none,5.41,4.67,4.46,UNEXPLAINED
+mid G<16 | log density,2.25,2.75,2.82,none,2.41,6.38,6.62,UNEXPLAINED
+mid G<16 | mean parallax,2.45,1.28,1.28,none,4.5,5.38,5.45,UNEXPLAINED
+mid G<16 | mean G,3.06,0.56,0.47,disc,2.21,2.49,2.18,none
+mid G<16 | mean BP-RP,2.94,3.0,3.02,UNEXPLAINED,2.91,6.4,6.51,UNEXPLAINED
+mid G<16 | PM dispersion,2.68,2.57,2.62,none,1.46,4.98,5.36,UNEXPLAINED
+mid G<16 | PM kurtosis,2.84,0.27,0.25,none,1.45,-1.09,-1.12,none
+mid G<16 | mean RUWE,2.25,2.79,2.69,none,3.91,4.84,5.25,UNEXPLAINED
+mid G<16 | mean excess noise,2.76,3.06,2.38,scanning,5.56,6.08,3.95,UNEXPLAINED
+mid G16-18 | log density,2.44,2.29,2.4,none,3.86,5.54,5.94,UNEXPLAINED
+mid G16-18 | mean parallax,2.65,0.75,0.82,none,5.11,5.53,5.66,UNEXPLAINED
+mid G16-18 | mean G,2.83,0.8,0.8,none,1.29,0.76,0.88,none
+mid G16-18 | mean BP-RP,3.15,2.83,2.84,disc,4.79,6.02,6.14,UNEXPLAINED
+mid G16-18 | PM dispersion,2.46,2.76,2.81,none,1.44,5.55,5.98,UNEXPLAINED
+mid G16-18 | PM kurtosis,2.58,0.34,0.38,none,2.51,-0.72,-0.74,none
+mid G16-18 | mean RUWE,0.28,0.8,0.67,none,0.24,1.55,1.57,none
+mid G16-18 | mean excess noise,1.58,2.55,0.03,none,4.66,5.72,0.47,disc+scanning
+mid G18-20 | log density,2.77,2.15,2.38,none,3.25,5.41,5.77,UNEXPLAINED
+mid G18-20 | mean parallax,2.81,0.63,0.82,none,4.45,5.42,5.37,UNEXPLAINED
+mid G18-20 | mean G,2.18,2.16,2.14,none,1.43,1.75,1.91,none
+mid G18-20 | mean BP-RP,2.61,-1.36,-1.36,none,5.08,0.94,1.02,disc
+mid G18-20 | PM dispersion,2.64,2.9,2.97,none,0.39,5.99,6.28,UNEXPLAINED
+mid G18-20 | PM kurtosis,1.61,-0.64,-0.89,none,-1.6,-0.99,-0.94,none
+mid G18-20 | mean RUWE,0.23,0.62,0.74,none,1.34,1.98,2.19,none
+mid G18-20 | mean excess noise,1.0,2.05,0.62,none,6.28,5.8,1.79,disc+scanning
+mid G>20 | log density,2.85,2.24,2.48,none,3.16,5.24,5.47,UNEXPLAINED
+mid G>20 | mean parallax,2.32,0.07,0.4,none,1.01,0.36,0.55,none
+mid G>20 | mean G,2.95,3.06,2.84,scanning,6.26,6.52,6.58,UNEXPLAINED
+mid G>20 | mean BP-RP,2.01,-0.55,-0.67,none,4.88,0.76,1.04,disc
+mid G>20 | PM dispersion,2.53,2.82,2.91,none,2.09,5.78,5.94,UNEXPLAINED
+mid G>20 | PM kurtosis,2.58,0.68,0.54,none,-0.64,0.58,0.68,none
+mid G>20 | mean RUWE,0.67,1.22,1.16,none,5.45,3.16,3.05,UNEXPLAINED
+mid G>20 | mean excess noise,0.45,1.13,1.27,none,5.22,0.61,1.42,disc
+mid blue | log density,2.64,2.63,2.67,none,2.48,6.31,6.46,UNEXPLAINED
+mid blue | mean parallax,1.72,0.88,0.91,none,5.49,5.84,6.06,UNEXPLAINED
+mid blue | mean G,2.44,1.21,1.14,none,4.31,4.11,4.3,UNEXPLAINED
+mid blue | mean BP-RP,2.98,2.28,2.32,none,2.06,2.47,2.71,none
+mid blue | PM dispersion,1.88,2.67,2.81,none,1.39,5.75,6.07,UNEXPLAINED
+mid blue | PM kurtosis,1.18,-0.85,-0.93,none,-0.39,-1.54,-1.48,none
+mid blue | mean RUWE,2.54,1.22,0.72,none,4.31,2.98,2.72,disc
+mid blue | mean excess noise,1.93,2.33,2.16,none,0.54,5.39,5.24,UNEXPLAINED
+mid red | log density,2.87,2.32,2.5,none,4.48,5.56,5.88,UNEXPLAINED
+mid red | mean parallax,2.39,2.14,2.3,none,4.67,5.83,5.92,UNEXPLAINED
+mid red | mean G,2.78,2.92,3.02,UNEXPLAINED,4.26,4.67,5.34,UNEXPLAINED
+mid red | mean BP-RP,1.24,0.74,0.8,none,4.77,4.36,4.58,UNEXPLAINED
+mid red | PM dispersion,2.77,2.96,3.01,UNEXPLAINED,1.52,6.22,6.5,UNEXPLAINED
+mid red | PM kurtosis,2.46,0.42,0.37,none,0.41,0.0,0.06,none
+mid red | mean RUWE,0.29,1.25,1.41,none,2.45,3.08,3.18,UNEXPLAINED
+mid red | mean excess noise,0.53,2.7,2.73,none,5.35,5.45,5.68,UNEXPLAINED
+far all | log density,2.64,1.96,2.17,none,3.79,5.15,5.5,UNEXPLAINED
+far all | mean parallax,2.41,3.1,3.08,UNEXPLAINED,5.94,6.7,6.81,UNEXPLAINED
+far all | mean G,2.51,2.76,2.39,none,4.36,6.48,5.99,UNEXPLAINED
+far all | mean BP-RP,3.04,2.31,2.47,disc,5.56,4.96,5.28,UNEXPLAINED
+far all | PM dispersion,2.31,2.83,2.96,none,1.53,5.7,6.02,UNEXPLAINED
+far all | PM kurtosis,0.04,-1.86,-1.89,none,-0.02,-1.01,-0.97,none
+far all | mean RUWE,0.79,0.59,0.56,none,5.25,3.5,3.44,UNEXPLAINED
+far all | mean excess noise,0.65,1.28,1.17,none,6.15,4.51,4.76,UNEXPLAINED
+far G<16 | log density,2.53,1.87,2.07,none,5.13,5.36,5.65,UNEXPLAINED
+far G<16 | mean parallax,-0.83,2.13,2.21,none,2.67,3.64,3.94,UNEXPLAINED
+far G<16 | mean G,3.01,-1.23,-1.48,disc,2.33,1.52,1.92,none
+far G<16 | mean BP-RP,3.1,2.87,2.92,disc,5.7,4.94,5.38,UNEXPLAINED
+far G<16 | PM dispersion,2.14,1.23,1.58,none,-1.48,1.58,1.82,none
+far G<16 | PM kurtosis,-1.81,-0.74,-1.69,none,0.25,0.41,0.56,none
+far G<16 | mean RUWE,2.87,2.98,2.96,none,4.19,3.72,3.84,UNEXPLAINED
+far G<16 | mean excess noise,3.05,3.07,2.58,disc+scanning,6.45,4.16,-0.07,disc+scanning
+far G16-18 | log density,2.47,2.17,2.31,none,4.49,5.61,5.92,UNEXPLAINED
+far G16-18 | mean parallax,2.0,1.99,2.23,none,1.95,3.73,4.69,UNEXPLAINED
+far G16-18 | mean G,2.87,0.76,0.76,none,0.91,-0.77,-0.78,none
+far G16-18 | mean BP-RP,3.15,2.83,2.92,disc,5.98,5.7,6.19,UNEXPLAINED
+far G16-18 | PM dispersion,1.99,2.4,2.69,none,1.1,4.55,5.01,UNEXPLAINED
+far G16-18 | PM kurtosis,-2.09,-0.37,-1.5,none,0.23,0.16,0.28,none
+far G16-18 | mean RUWE,0.21,0.13,-0.03,none,0.61,0.99,0.94,none
+far G16-18 | mean excess noise,1.93,2.49,-0.43,none,6.28,5.35,-0.66,disc+scanning
+far G18-20 | log density,2.6,1.95,2.16,none,3.72,5.2,5.55,UNEXPLAINED
+far G18-20 | mean parallax,2.74,3.04,3.09,UNEXPLAINED,4.5,6.63,6.77,UNEXPLAINED
+far G18-20 | mean G,1.7,2.5,2.53,none,1.68,4.76,4.92,UNEXPLAINED
+far G18-20 | mean BP-RP,3.0,2.71,2.87,disc,5.78,5.33,5.81,UNEXPLAINED
+far G18-20 | PM dispersion,2.22,2.76,2.95,none,1.66,5.48,5.74,UNEXPLAINED
+far G18-20 | PM kurtosis,-0.09,-2.17,-2.24,none,-0.17,-0.64,-0.53,none
+far G18-20 | mean RUWE,0.5,0.01,-0.01,none,3.2,2.38,2.23,disc
+far G18-20 | mean excess noise,2.03,2.32,-0.14,none,6.46,6.07,1.48,disc+scanning
+far G>20 | log density,2.78,1.93,2.15,none,3.16,4.96,5.27,UNEXPLAINED
+far G>20 | mean parallax,2.57,2.98,3.02,UNEXPLAINED,5.49,6.77,6.86,UNEXPLAINED
+far G>20 | mean G,3.01,3.16,3.05,UNEXPLAINED,6.61,6.64,6.81,UNEXPLAINED
+far G>20 | mean BP-RP,2.28,1.63,1.62,none,5.34,3.77,3.92,UNEXPLAINED
+far G>20 | PM dispersion,2.39,2.83,2.92,none,1.81,5.57,5.86,UNEXPLAINED
+far G>20 | PM kurtosis,-0.2,-0.75,-0.92,none,-0.37,0.2,0.21,none
+far G>20 | mean RUWE,1.41,1.4,0.96,none,5.7,3.79,3.03,UNEXPLAINED
+far G>20 | mean excess noise,1.05,1.14,1.08,none,5.2,0.28,1.35,disc
+far blue | log density,2.78,1.51,1.52,none,5.16,5.71,5.98,UNEXPLAINED
+far blue | mean parallax,2.95,2.92,3.01,UNEXPLAINED,-0.47,6.4,6.59,UNEXPLAINED
+far blue | mean G,-1.89,2.98,2.92,none,-2.16,5.45,5.27,UNEXPLAINED
+far blue | mean BP-RP,1.58,2.66,2.67,none,3.36,4.28,4.29,UNEXPLAINED
+far blue | PM dispersion,1.9,1.7,1.92,none,4.84,3.33,3.98,UNEXPLAINED
+far blue | PM kurtosis,-0.02,-2.6,-2.57,none,-0.78,-1.48,-1.5,none
+far blue | mean RUWE,2.55,0.79,0.94,none,5.53,4.29,4.27,UNEXPLAINED
+far blue | mean excess noise,2.97,2.61,2.59,none,5.33,5.78,5.52,UNEXPLAINED
+far red | log density,2.74,2.27,2.53,none,4.57,5.45,5.77,UNEXPLAINED
+far red | mean parallax,2.25,3.14,3.12,UNEXPLAINED,5.99,6.41,6.46,UNEXPLAINED
+far red | mean G,2.15,2.45,2.61,none,5.12,5.57,6.17,UNEXPLAINED
+far red | mean BP-RP,2.84,0.32,0.09,none,5.38,3.96,3.31,UNEXPLAINED
+far red | PM dispersion,2.29,2.83,2.91,none,1.42,5.97,6.24,UNEXPLAINED
+far red | PM kurtosis,-0.65,-0.93,-1.46,none,0.03,-0.18,-0.04,none
+far red | mean RUWE,0.26,1.81,1.67,none,5.21,3.83,4.55,UNEXPLAINED
+far red | mean excess noise,0.53,2.07,2.23,none,5.83,4.33,5.62,UNEXPLAINED
