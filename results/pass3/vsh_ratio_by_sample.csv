@@ -1,0 +1,61 @@
+sample,kind,l,sector,ratio,p
+agn_cross_id |b|>20,S,1,clean,4.002551818001989,0.03
+agn_cross_id |b|>20,S,2,scan,2.1977832238136847,0.125
+agn_cross_id |b|>20,S,3,clean,2.058082274969802,0.1
+agn_cross_id |b|>20,S,4,scan,4.477195768965222,0.0
+agn_cross_id |b|>20,S,5,clean,1.1666182885444125,0.375
+agn_cross_id |b|>20,S,6,scan,3.3477862989843152,0.005
+agn_cross_id |b|>20,S,7,clean,0.5154384596727516,0.94
+agn_cross_id |b|>20,S,8,scan,1.229514848740398,0.375
+agn_cross_id |b|>20,S,9,clean,1.2246496420666473,0.25
+agn_cross_id |b|>20,S,10,scan,1.4096833049303357,0.15
+agn_cross_id |b|>20,T,1,scan,1.6471733032684308,0.33
+agn_cross_id |b|>20,T,2,clean,1.567329550032719,0.25
+agn_cross_id |b|>20,T,3,scan,2.947355929801927,0.04
+agn_cross_id |b|>20,T,4,clean,1.1024687701872358,0.405
+agn_cross_id |b|>20,T,5,scan,2.7130787205164517,0.055
+agn_cross_id |b|>20,T,6,clean,1.2040815094550201,0.31
+agn_cross_id |b|>20,T,7,scan,5.438760200095022,0.0
+agn_cross_id |b|>20,T,8,clean,2.0050846043221133,0.04
+agn_cross_id |b|>20,T,9,scan,5.3739168102127195,0.0
+agn_cross_id |b|>20,T,10,clean,2.219837384660131,0.0
+Specmod quasar |b|>20,S,1,clean,0.5274336123297404,0.715
+Specmod quasar |b|>20,S,2,scan,2.088454615203472,0.175
+Specmod quasar |b|>20,S,3,clean,1.5183613867635442,0.29
+Specmod quasar |b|>20,S,4,scan,1.2455513451116862,0.325
+Specmod quasar |b|>20,S,5,clean,3.6923271864109024,0.0
+Specmod quasar |b|>20,S,6,scan,1.0205695658079144,0.485
+Specmod quasar |b|>20,S,7,clean,1.8885637023736692,0.105
+Specmod quasar |b|>20,S,8,scan,0.9229220554365078,0.605
+Specmod quasar |b|>20,S,9,clean,2.8604078192503994,0.0
+Specmod quasar |b|>20,S,10,scan,1.9338795734498422,0.02
+Specmod quasar |b|>20,T,1,scan,3.1740830931159,0.06
+Specmod quasar |b|>20,T,2,clean,1.1504163237124467,0.365
+Specmod quasar |b|>20,T,3,scan,2.1048563758323877,0.1
+Specmod quasar |b|>20,T,4,clean,1.7140696889191191,0.105
+Specmod quasar |b|>20,T,5,scan,1.9808737367079616,0.1
+Specmod quasar |b|>20,T,6,clean,2.1544063892246226,0.015
+Specmod quasar |b|>20,T,7,scan,1.920398877407061,0.055
+Specmod quasar |b|>20,T,8,clean,2.5187271124740587,0.0
+Specmod quasar |b|>20,T,9,scan,1.5410552503751456,0.085
+Specmod quasar |b|>20,T,10,clean,1.9694516123380328,0.01
+Specmod galaxy |b|>20,S,1,clean,0.4113484596066447,0.835
+Specmod galaxy |b|>20,S,2,scan,0.20391839707566645,0.96
+Specmod galaxy |b|>20,S,3,clean,0.5318334960084146,0.83
+Specmod galaxy |b|>20,S,4,scan,0.09647760301672276,1.0
+Specmod galaxy |b|>20,S,5,clean,0.5790091231072665,0.76
+Specmod galaxy |b|>20,S,6,scan,0.41405356707401164,0.93
+Specmod galaxy |b|>20,S,7,clean,0.5635143585122749,0.805
+Specmod galaxy |b|>20,S,8,scan,0.7437527230867959,0.755
+Specmod galaxy |b|>20,S,9,clean,0.21877957875275977,1.0
+Specmod galaxy |b|>20,S,10,scan,0.491683637393495,0.975
+Specmod galaxy |b|>20,T,1,scan,1.2035792171117703,0.395
+Specmod galaxy |b|>20,T,2,clean,0.7134455396795529,0.655
+Specmod galaxy |b|>20,T,3,scan,0.3883255946808521,0.89
+Specmod galaxy |b|>20,T,4,clean,0.6025960019113309,0.78
+Specmod galaxy |b|>20,T,5,scan,0.2907575977920031,0.965
+Specmod galaxy |b|>20,T,6,clean,0.3853004525228713,0.94
+Specmod galaxy |b|>20,T,7,scan,0.43022675444365094,0.94
+Specmod galaxy |b|>20,T,8,clean,0.6241752334780222,0.8
+Specmod galaxy |b|>20,T,9,scan,0.6294029412871722,0.835
+Specmod galaxy |b|>20,T,10,clean,0.36968052591936384,0.995
