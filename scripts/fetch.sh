@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Submit an ADQL file as an async job to the ESA Gaia archive, wait, and download the CSV.
+#
+#   scripts/fetch.sh queries/dr3/02_moment_grid_l5.sql            -> data/dr3/02_moment_grid_l5.csv
+#   scripts/fetch.sh queries/dr4/01_map_l6.sql                    -> data/dr4/01_map_l6.csv
+#
+# Optional login (longer time limits, priority):  scripts/fetch.sh --login USERNAME
+# Job URLs are appended to data/jobs.log so a download can be resumed with:
+#   curl -L --compressed -b ~/.gaia_cookies JOB_URL/results/result -o OUT.csv
+set -euo pipefail
+TAP="https://gea.esac.esa.int/tap-server"
+JAR="${GAIA_COOKIES:-$HOME/.gaia_cookies}"
+
+if [[ "${1:-}" == "--login" ]]; then
+  read -rsp "Gaia archive password for $2: " PW; echo
+  curl -s -c "$JAR" -X POST --data-urlencode "username=$2" --data-urlencode "password=$PW" "$TAP/login" -o /dev/null -w "login HTTP %{http_code}\n"
+  exit 0
+fi
+
+SQL="$1"
+REL=$(basename "$(dirname "$SQL")")             # dr3 or dr4
+OUT="${2:-data/$REL/$(basename "${SQL%.sql}").csv}"
+mkdir -p "$(dirname "$OUT")" data
+touch "$JAR"
+
+QUERY=$(grep -v '^[[:space:]]*--' "$SQL")       # strip comment lines
+JOB=$(curl -s -b "$JAR" -o /dev/null -w '%{redirect_url}' -X POST "$TAP/tap/async" \
+  --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" \
+  --data-urlencode "FORMAT=csv" --data-urlencode "PHASE=RUN" \
+  --data-urlencode "QUERY=$QUERY")
+[[ -z "$JOB" ]] && { echo "submission failed for $SQL" >&2; exit 1; }
+echo "$(date -u +%FT%TZ)  $SQL  $JOB" | tee -a data/jobs.log
+
+while :; do
+  PHASE=$(curl -s -b "$JAR" "$JOB/phase")
+  case "$PHASE" in
+    COMPLETED) break ;;
+    ERROR|ABORTED) echo "$SQL: $PHASE"; curl -s -b "$JAR" "$JOB/error"; echo; exit 1 ;;
+    *) printf '%s  %s: %s\n' "$(date +%H:%M)" "$(basename "$SQL")" "$PHASE"; sleep 120 ;;
+  esac
+done
+
+curl -s -L --compressed -b "$JAR" "$JOB/results/result" -o "$OUT"
+echo "done: $OUT ($(wc -l < "$OUT") lines)"

@@ -3,14 +3,16 @@
 **Status: DRAFT.** The owner should edit this file, then commit it before any Gaia aggregate is downloaded. That commit's hash and date are the pre-registration. Changes made after data arrives go in the amendment log below, with a reason, and never by rewriting earlier sections.
 
 ## 1. Data
-- Primary: Gaia DR4 source catalogue. Cross-check: Gaia DR3 `gaiadr3.gaia_source`.
+- **Exploration:** Gaia DR3 (`gaiadr3.gaia_source`). Look at everything freely; end with a committed list of specific predictions.
+- **Confirmation:** Gaia DR4 (`gaiadr4.gaia_source`). Downloaded at the same time but kept **sealed** in `data/dr4/` until the prediction list is committed; then only those predictions are tested.
+- Caveat: DR4 contains DR3's 34 months plus 32 new months, so noise is partly shared; processing and scanning coverage differ.
 - External quasar reference set (for example the DR4 equivalent of `agn_cross_id`), kept separate because its selection used astrometry.
 - Pixelization: HEALPix nested, level 6 ($N_\text{side}=64$) for the main maps; level 4 for sparse classes.
 
 ## 2. Bins
 - **Class**: from BP/RP-spectrum-only probabilities (DSC-Specmod or the DR4 equivalent) at $p>0.5$: `star`, `qso`, `gal`, `none`. Classifiers that use astrometry are **not** used to split astrometric statistics, because that would be circular.
 - **Magnitude** $G$: $<13$, 13–17, 17–19, $>19$. The break at $G=13$ is an instrument mode change.
-- **Colour** $BP-RP$: blue / red, split at the all-sky median.
+- **Colour** $BP-RP$: blue / red, split at a fixed $BP-RP = 1.0$.
 - **Parallax shell** (stars): $\varpi>1$, $0.25$–$1$, $<0.25$ mas.
 - **Astrometric quality**: RUWE $<1.4$ for any kinematic statistic.
 
