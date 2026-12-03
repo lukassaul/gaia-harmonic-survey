@@ -211,3 +211,35 @@ json.dump(dict(n_scalar=len(names), n_vector=len(vnames), var_frac_top8=var_frac
                vector_var_frac_top5=(Sv[:5]**2 / np.sum(Sv**2)).round(4).tolist()),
           open(f"{OUT}/summary.json", "w"), indent=1)
 print(json.load(open(f"{OUT}/summary.json")))
+
+# ------------------------------------------------------------ mean-PM sheet (vectors, Galactic frame)
+vs = pd.read_csv(f"{OUT}/vsh.csv")
+GTH, GPH = g.vec2ang(g.ang2vec(TH, PH) @ g.R_ICRS2GAL.T)
+mx = (lambda lon: -np.where(lon > np.pi, lon - 2 * np.pi, lon))(GPH); my = np.pi / 2 - GTH
+def moll_xy(lon, lat):
+    t = lat.copy()
+    for _ in range(30):
+        t -= (2 * t + np.sin(2 * t) - np.pi * np.sin(lat)) / (2 + 2 * np.cos(2 * t) + 1e-12)
+    return 2 * np.sqrt(2) / np.pi * lon * np.cos(t), np.sqrt(2) * np.sin(t)
+PX, PY = moll_xy(mx, my)
+pick = np.arange(0, NPIX, 23)
+fig, axs = plt.subplots(len(vnames), 3, figsize=(15, 2.5 * len(vnames)), dpi=80, gridspec_kw=dict(width_ratios=[1, 1, .8]))
+for r, nm in enumerate(vnames):
+    j = vnames.index(nm)
+    for c, (field, lab) in enumerate([(V[:, j], "raw"), (VR[:, j], "minus 3 shared vector modes")]):
+        e, n = field[:NPIX], field[NPIX:]
+        _, _, ml, mb = g.rotate_field(TH, PH, np.nan_to_num(e), np.nan_to_num(n), g.R_ICRS2GAL)
+        amp = np.hypot(ml, mb); amp[~np.isfinite(e)] = np.nan
+        im = img(amp); ax = axs[r, c]
+        ax.imshow(im, origin="lower", cmap="viridis", vmin=0, vmax=np.nanpercentile(im, 99),
+                  extent=[-2 * np.sqrt(2), 2 * np.sqrt(2), -np.sqrt(2), np.sqrt(2)])
+        ok = pick[np.isfinite(amp[pick])]
+        ax.quiver(PX[ok], PY[ok], -ml[ok], mb[ok], color="w", scale=np.nanpercentile(amp, 95) * 40, width=0.0015)
+        ax.axis("off"); ax.set_title(f"{nm} — {lab}  (colour = |PM| mas/yr, arrows = direction)", fontsize=7)
+    dd = vs[vs["map"] == nm]
+    for ver, ls in [("raw", "-"), ("res3", "--")]:
+        for kind, col in [("S", "C0"), ("T", "C3")]:
+            q = dd[(dd.version == ver) & (dd.kind == kind)].sort_values("l")
+            axs[r, 2].semilogy(q.l, q.C, ls, c=col, lw=1, label=f"{kind} {ver}")
+    axs[r, 2].tick_params(labelsize=6); axs[r, 2].legend(fontsize=5, ncol=2)
+plt.tight_layout(); plt.savefig(f"{OUT}/sheets/mean_PM.png"); plt.close()
