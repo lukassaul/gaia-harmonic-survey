@@ -24,11 +24,19 @@ mkdir -p "$(dirname "$OUT")" data
 touch "$JAR"
 
 QUERY=$(grep -v '^[[:space:]]*--' "$SQL")       # strip comment lines
-JOB=$(curl -s -b "$JAR" -o /dev/null -w '%{redirect_url}' -X POST "$TAP/tap/async" \
+RESP=$(mktemp); HDR=$(mktemp)
+CODE=$(curl -s -b "$JAR" -D "$HDR" -o "$RESP" -w '%{http_code}' -X POST "$TAP/tap/async" \
   --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" \
   --data-urlencode "FORMAT=csv" --data-urlencode "PHASE=RUN" \
   --data-urlencode "QUERY=$QUERY")
-[[ -z "$JOB" ]] && { echo "submission failed for $SQL" >&2; exit 1; }
+JOB=$(grep -i '^location:' "$HDR" | head -1 | sed 's/^[Ll]ocation: *//' | tr -d '\r')
+if [[ -z "$JOB" ]]; then   # some servers answer 200 with the job XML instead of a redirect
+  ID=$(grep -o '<uws:jobId>[^<]*' "$RESP" | sed 's/.*>//' || true)
+  [[ -n "$ID" ]] && JOB="$TAP/tap/async/$ID"
+fi
+if [[ -z "$JOB" ]]; then
+  echo "submission failed for $SQL (HTTP $CODE). Server said:" >&2; head -c 2000 "$RESP" >&2; echo >&2; exit 1
+fi
 echo "$(date -u +%FT%TZ)  $SQL  $JOB" | tee -a data/jobs.log
 
 while :; do
