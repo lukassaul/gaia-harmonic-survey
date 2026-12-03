@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 *.fits
 data/**/*.csv
+results/battery/maps_scalar.npz
