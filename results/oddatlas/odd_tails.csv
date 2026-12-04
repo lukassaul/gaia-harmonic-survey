@@ -1,0 +1,523 @@
+map,z,l,b
+near all | PM dispersion,-34.4,348.3,-63.5
+near all | PM dispersion,32.3,182.3,65.2
+near all | PM dispersion,32.0,5.1,-66.7
+near G<16 | PM dispersion,-17.1,348.3,-63.5
+near G<16 | PM dispersion,-15.3,302.5,58.1
+near G<16 | PM dispersion,15.1,199.9,-38.3
+near G16-18 | PM dispersion,-18.5,156.1,-36.1
+near G16-18 | PM dispersion,17.4,313.7,-38.7
+near G16-18 | PM dispersion,-17.2,358.0,53.4
+near G18-20 | PM dispersion,25.2,313.6,-82.8
+near G18-20 | PM dispersion,-22.7,355.5,-64.2
+near G18-20 | PM dispersion,-19.2,262.4,-54.7
+near G>20 | PM dispersion,31.8,109.2,42.6
+near G>20 | PM dispersion,22.9,171.4,35.6
+near G>20 | PM dispersion,-21.1,89.1,-63.8
+near blue | PM dispersion,-25.6,295.1,-29.6
+near blue | PM dispersion,25.1,122.5,-58.1
+near blue | PM dispersion,-24.9,19.9,38.3
+near red | PM dispersion,-31.2,348.3,-63.5
+near red | PM dispersion,29.2,182.3,65.2
+near red | PM dispersion,28.8,5.1,-66.7
+mid all | PM dispersion,-6.5,170.5,-15.3
+mid all | PM dispersion,-6.0,306.8,-44.5
+mid all | PM dispersion,-5.3,48.3,-5.9
+mid G<16 | PM dispersion,-5.6,358.2,-73.1
+mid G<16 | PM dispersion,5.5,311.4,72.3
+mid G<16 | PM dispersion,5.4,127.0,70.5
+mid G16-18 | PM dispersion,6.7,126.8,44.5
+mid G16-18 | PM dispersion,-6.6,170.5,-15.3
+mid G16-18 | PM dispersion,-5.1,5.3,-58.6
+mid G18-20 | PM dispersion,6.8,126.8,44.5
+mid G18-20 | PM dispersion,-6.6,43.6,78.9
+mid G18-20 | PM dispersion,-5.8,352.9,-89.8
+mid G>20 | PM dispersion,-8.8,309.6,40.6
+mid G>20 | PM dispersion,8.2,191.3,69.6
+mid G>20 | PM dispersion,-7.5,26.0,-64.9
+mid blue | PM dispersion,-15.2,312.2,-5.3
+mid blue | PM dispersion,-13.4,262.3,-1.5
+mid blue | PM dispersion,13.1,109.6,2.2
+mid red | PM dispersion,-7.5,280.1,-33.1
+mid red | PM dispersion,-5.2,170.5,-15.3
+mid red | PM dispersion,5.0,100.8,35.3
+far all | PM dispersion,-6.7,236.8,-66.2
+far all | PM dispersion,6.6,223.6,-78.9
+far all | PM dispersion,5.7,276.9,8.2
+far G<16 | PM dispersion,-5.5,299.3,64.0
+far G<16 | PM dispersion,-5.2,43.6,61.6
+far G<16 | PM dispersion,-5.0,326.2,45.4
+far G16-18 | PM dispersion,-6.4,179.3,-1.7
+far G16-18 | PM dispersion,6.0,1.1,1.3
+far G16-18 | PM dispersion,5.8,0.1,-2.2
+far G18-20 | PM dispersion,6.6,172.9,89.8
+far G18-20 | PM dispersion,5.8,359.3,1.7
+far G18-20 | PM dispersion,5.8,228.3,5.9
+far G>20 | PM dispersion,7.7,56.8,66.2
+far G>20 | PM dispersion,-7.4,43.6,78.9
+far G>20 | PM dispersion,6.1,114.9,82.8
+far blue | PM dispersion,-9.9,259.8,0.5
+far blue | PM dispersion,8.2,147.5,2.4
+far blue | PM dispersion,-6.8,180.1,2.2
+far red | PM dispersion,9.3,56.8,66.2
+far red | PM dispersion,-6.2,304.1,-46.2
+far red | PM dispersion,6.2,114.9,82.8
+near all | PM kurtosis,45.6,281.5,-30.8
+near all | PM kurtosis,-29.6,310.4,-24.2
+near all | PM kurtosis,21.0,47.4,-1.7
+near G<16 | PM kurtosis,33.0,123.7,-5.5
+near G<16 | PM kurtosis,24.0,346.4,-2.7
+near G<16 | PM kurtosis,-20.1,302.8,-0.6
+near G16-18 | PM kurtosis,-17.6,66.4,-1.4
+near G16-18 | PM kurtosis,-16.1,4.9,9.9
+near G16-18 | PM kurtosis,16.1,272.7,0.7
+near G18-20 | PM kurtosis,20.3,162.3,-9.4
+near G18-20 | PM kurtosis,-19.3,352.5,4.3
+near G18-20 | PM kurtosis,-18.5,180.2,11.5
+near G>20 | PM kurtosis,21.0,35.0,1.3
+near G>20 | PM kurtosis,-20.9,227.8,-0.1
+near G>20 | PM kurtosis,20.8,318.9,-0.1
+near blue | PM kurtosis,15.0,226.6,5.3
+near blue | PM kurtosis,14.7,193.5,-5.6
+near blue | PM kurtosis,-14.3,295.9,11.0
+near red | PM kurtosis,46.6,101.5,30.8
+near red | PM kurtosis,39.6,19.9,38.3
+near red | PM kurtosis,38.2,116.4,2.9
+mid all | PM kurtosis,-23.7,351.2,-14.5
+mid all | PM kurtosis,21.0,158.3,-27.2
+mid all | PM kurtosis,20.8,150.6,7.8
+mid G<16 | PM kurtosis,18.4,140.3,-2.6
+mid G<16 | PM kurtosis,17.7,153.6,6.5
+mid G<16 | PM kurtosis,17.2,203.0,1.7
+mid G16-18 | PM kurtosis,-20.6,18.8,-9.9
+mid G16-18 | PM kurtosis,20.5,141.0,3.1
+mid G16-18 | PM kurtosis,20.3,169.4,10.7
+mid G18-20 | PM kurtosis,-21.6,338.3,27.2
+mid G18-20 | PM kurtosis,20.0,159.2,6.2
+mid G18-20 | PM kurtosis,-20.0,1.6,12.4
+mid G>20 | PM kurtosis,-20.3,138.1,-5.4
+mid G>20 | PM kurtosis,17.8,208.5,-13.8
+mid G>20 | PM kurtosis,-17.5,40.1,7.0
+mid blue | PM kurtosis,26.2,342.3,-2.5
+mid blue | PM kurtosis,-21.2,156.6,0.6
+mid blue | PM kurtosis,-20.2,302.8,-11.0
+mid red | PM kurtosis,22.2,171.2,14.5
+mid red | PM kurtosis,-21.0,330.6,-7.8
+mid red | PM kurtosis,-20.5,316.9,0.9
+far all | PM kurtosis,-26.3,283.3,-12.4
+far all | PM kurtosis,-24.5,244.6,-17.7
+far all | PM kurtosis,23.7,266.5,-3.8
+far G<16 | PM kurtosis,-15.8,338.2,2.4
+far G<16 | PM kurtosis,15.8,155.1,3.5
+far G<16 | PM kurtosis,-15.4,49.8,13.0
+far G16-18 | PM kurtosis,17.3,141.6,11.4
+far G16-18 | PM kurtosis,17.3,151.6,14.4
+far G16-18 | PM kurtosis,-17.2,335.0,-5.8
+far G18-20 | PM kurtosis,-22.8,27.7,2.3
+far G18-20 | PM kurtosis,21.5,146.4,-13.5
+far G18-20 | PM kurtosis,21.4,202.3,17.2
+far G>20 | PM kurtosis,20.8,103.3,12.4
+far G>20 | PM kurtosis,20.6,64.6,17.7
+far G>20 | PM kurtosis,-20.4,121.5,5.1
+far blue | PM kurtosis,-23.7,225.8,8.9
+far blue | PM kurtosis,-23.1,120.5,0.7
+far blue | PM kurtosis,21.6,293.7,-0.5
+far red | PM kurtosis,18.5,64.6,17.7
+far red | PM kurtosis,-16.2,30.3,-2.7
+far red | PM kurtosis,-15.9,121.5,5.1
+all | log density,7.0,306.8,-44.5
+all | log density,-5.6,192.2,-0.3
+all | log density,5.5,89.2,0.6
+near all | log density,-4.5,123.2,43.3
+near all | log density,4.0,303.6,-44.7
+near all | log density,4.0,89.2,0.6
+near G<16 | log density,-4.2,28.1,4.1
+near G<16 | log density,-3.8,27.7,2.3
+near G<16 | log density,-3.5,177.0,-0.2
+near G16-18 | log density,5.2,0.1,-2.2
+near G16-18 | log density,-3.6,181.9,2.6
+near G16-18 | log density,-3.3,29.8,19.2
+near G18-20 | log density,-5.6,173.3,4.8
+near G18-20 | log density,-5.6,180.6,6.0
+near G18-20 | log density,5.3,357.0,-5.3
+near G>20 | log density,-33.1,3.1,-4.7
+near G>20 | log density,30.5,184.9,5.2
+near G>20 | log density,20.4,182.4,6.4
+near blue | log density,11.5,189.0,4.4
+near blue | log density,-10.2,89.2,0.6
+near blue | log density,9.9,76.1,-0.6
+near red | log density,5.2,181.9,2.6
+near red | log density,-5.1,2.4,-6.4
+near red | log density,4.4,89.2,0.6
+mid all | log density,6.8,306.8,-44.5
+mid all | log density,6.5,12.2,0.3
+mid all | log density,6.0,303.2,-43.3
+mid G<16 | log density,-7.8,192.2,-0.3
+mid G<16 | log density,7.5,19.6,-0.4
+mid G<16 | log density,7.4,347.1,-1.0
+mid G16-18 | log density,7.7,306.8,-44.5
+mid G16-18 | log density,7.1,0.1,-2.2
+mid G16-18 | log density,-6.9,192.2,-0.3
+mid G18-20 | log density,-8.3,126.8,44.5
+mid G18-20 | log density,7.2,303.2,-43.3
+mid G18-20 | log density,6.5,303.6,-44.7
+mid G>20 | log density,32.6,183.1,4.7
+mid G>20 | log density,-32.5,4.9,-5.2
+mid G>20 | log density,21.6,182.4,6.4
+mid blue | log density,13.9,33.3,2.0
+mid blue | log density,-13.8,194.0,0.3
+mid blue | log density,13.2,26.4,4.8
+mid red | log density,-6.2,126.8,44.5
+mid red | log density,5.7,303.6,-44.7
+mid red | log density,-5.6,123.2,43.3
+far all | log density,-6.9,126.8,44.5
+far all | log density,-6.2,144.1,-0.3
+far all | log density,-5.7,142.4,0.4
+far G<16 | log density,-6.6,180.1,2.2
+far G<16 | log density,-6.1,126.8,44.5
+far G<16 | log density,5.6,1.9,-2.6
+far G16-18 | log density,8.0,0.1,-2.2
+far G16-18 | log density,-6.8,181.1,-1.3
+far G16-18 | log density,6.8,306.8,-44.5
+far G18-20 | log density,7.0,306.8,-44.5
+far G18-20 | log density,6.3,324.1,0.3
+far G18-20 | log density,5.8,1.1,1.3
+far G>20 | log density,31.1,183.1,4.7
+far G>20 | log density,-30.2,4.9,-5.2
+far G>20 | log density,21.4,182.4,6.4
+far blue | log density,18.3,36.7,0.6
+far blue | log density,-16.3,218.8,-1.7
+far blue | log density,-16.0,215.0,-1.3
+far red | log density,6.4,306.8,-44.5
+far red | log density,-5.2,142.4,0.4
+far red | log density,5.2,324.1,0.3
+all | mean BP-RP,-13.5,179.3,-1.7
+all | mean BP-RP,13.4,1.1,1.3
+all | mean BP-RP,12.3,357.5,2.0
+near all | mean BP-RP,8.5,184.2,6.9
+near all | mean BP-RP,-7.7,142.4,0.4
+near all | mean BP-RP,7.6,186.0,7.4
+near G<16 | mean BP-RP,-12.6,207.7,-2.3
+near G<16 | mean BP-RP,-12.1,343.8,-1.8
+near G<16 | mean BP-RP,11.4,89.2,0.6
+near G16-18 | mean BP-RP,16.2,28.1,4.1
+near G16-18 | mean BP-RP,-15.0,206.4,-4.8
+near G16-18 | mean BP-RP,14.0,27.7,2.3
+near G18-20 | mean BP-RP,11.2,123.2,43.3
+near G18-20 | mean BP-RP,-11.1,280.1,-33.1
+near G18-20 | mean BP-RP,-10.2,303.6,-44.7
+near G>20 | mean BP-RP,-17.7,4.9,-5.2
+near G>20 | mean BP-RP,13.5,186.6,5.7
+near G>20 | mean BP-RP,-12.1,1.9,-2.6
+near blue | mean BP-RP,-11.7,26.0,3.0
+near blue | mean BP-RP,11.2,207.7,-2.3
+near blue | mean BP-RP,10.5,202.2,-2.5
+near red | mean BP-RP,19.7,1.1,1.3
+near red | mean BP-RP,-18.8,179.3,-1.7
+near red | mean BP-RP,-15.8,178.3,1.8
+mid all | mean BP-RP,-10.1,175.7,-2.2
+mid all | mean BP-RP,-9.7,173.8,-2.4
+mid all | mean BP-RP,9.6,35.0,1.3
+mid G<16 | mean BP-RP,13.7,114.0,2.0
+mid G<16 | mean BP-RP,-11.0,86.5,3.8
+mid G<16 | mean BP-RP,-10.5,310.9,1.4
+mid G16-18 | mean BP-RP,-13.4,294.0,-2.0
+mid G16-18 | mean BP-RP,-12.5,310.9,1.4
+mid G16-18 | mean BP-RP,-12.0,179.3,-1.7
+mid G18-20 | mean BP-RP,7.6,355.7,2.2
+mid G18-20 | mean BP-RP,-6.8,172.0,-2.5
+mid G18-20 | mean BP-RP,6.6,353.8,2.4
+mid G>20 | mean BP-RP,17.5,184.9,5.2
+mid G>20 | mean BP-RP,-13.4,6.6,-5.7
+mid G>20 | mean BP-RP,-12.2,2.4,-6.4
+mid blue | mean BP-RP,-11.9,27.7,2.3
+mid blue | mean BP-RP,-10.4,18.7,3.8
+mid blue | mean BP-RP,10.3,209.0,0.2
+mid red | mean BP-RP,-12.1,179.3,-1.7
+mid red | mean BP-RP,11.6,1.1,1.3
+mid red | mean BP-RP,10.3,355.7,2.2
+far all | mean BP-RP,-10.6,145.7,-1.0
+far all | mean BP-RP,-10.6,144.1,-0.3
+far all | mean BP-RP,-10.2,142.4,0.4
+far G<16 | mean BP-RP,-15.9,260.5,-1.3
+far G<16 | mean BP-RP,-14.9,149.0,-0.4
+far G<16 | mean BP-RP,13.9,358.8,-0.1
+far G16-18 | mean BP-RP,-22.7,259.8,0.5
+far G16-18 | mean BP-RP,-20.3,144.1,-0.3
+far G16-18 | mean BP-RP,19.8,325.7,1.0
+far G18-20 | mean BP-RP,12.3,325.7,1.0
+far G18-20 | mean BP-RP,-12.0,144.1,-0.3
+far G18-20 | mean BP-RP,11.8,353.3,0.6
+far G>20 | mean BP-RP,15.9,184.9,5.2
+far G>20 | mean BP-RP,-13.0,6.6,-5.7
+far G>20 | mean BP-RP,-12.3,9.0,-4.4
+far blue | mean BP-RP,-10.4,56.8,66.2
+far blue | mean BP-RP,-10.1,345.8,0.8
+far blue | mean BP-RP,-9.0,341.0,-0.8
+far red | mean BP-RP,11.5,1.1,1.3
+far red | mean BP-RP,-11.1,175.7,-2.2
+far red | mean BP-RP,-10.9,184.2,1.2
+all | mean G,9.1,181.9,2.6
+all | mean G,-8.4,3.1,-4.7
+all | mean G,7.5,181.3,4.3
+near all | mean G,10.2,182.4,6.4
+near all | mean G,9.0,181.9,2.6
+near all | mean G,8.9,175.1,5.0
+near G<16 | mean G,-4.5,356.4,-1.6
+near G<16 | mean G,4.2,254.8,77.1
+near G<16 | mean G,-3.8,313.4,-0.9
+near G16-18 | mean G,-9.8,180.1,2.2
+near G16-18 | mean G,-8.1,181.9,2.6
+near G16-18 | mean G,-6.7,175.8,3.3
+near G18-20 | mean G,19.6,181.9,2.6
+near G18-20 | mean G,-18.6,3.1,-4.7
+near G18-20 | mean G,-14.4,3.7,-3.0
+near G>20 | mean G,-15.8,4.9,-5.2
+near G>20 | mean G,15.7,186.6,5.7
+near G>20 | mean G,15.3,182.4,6.4
+near blue | mean G,7.8,244.1,2.8
+near blue | mean G,-7.7,62.3,-2.4
+near blue | mean G,-7.3,67.7,-3.4
+near red | mean G,-15.8,2.4,-6.4
+near red | mean G,15.8,181.9,2.6
+near red | mean G,-15.2,3.1,-4.7
+mid all | mean G,-8.4,0.6,-0.4
+mid all | mean G,-7.8,1.9,-2.6
+mid all | mean G,-7.8,0.1,-2.2
+mid G<16 | mean G,5.0,56.7,-44.3
+mid G<16 | mean G,4.4,134.2,58.8
+mid G<16 | mean G,4.3,323.4,52.5
+mid G16-18 | mean G,-12.9,126.8,44.5
+mid G16-18 | mean G,-12.6,100.1,33.1
+mid G16-18 | mean G,7.7,303.2,-43.3
+mid G18-20 | mean G,19.8,181.9,2.6
+mid G18-20 | mean G,-16.6,3.1,-4.7
+mid G18-20 | mean G,15.5,180.1,2.2
+mid G>20 | mean G,-15.2,6.6,-5.7
+mid G>20 | mean G,14.0,178.8,5.6
+mid G>20 | mean G,14.0,184.9,5.2
+mid blue | mean G,-16.7,320.6,0.7
+mid blue | mean G,16.7,163.9,-0.6
+mid blue | mean G,16.6,143.9,-2.3
+mid red | mean G,13.5,181.9,2.6
+mid red | mean G,-10.1,0.1,-2.2
+mid red | mean G,-9.9,3.7,-3.0
+far all | mean G,-16.7,1.9,-2.6
+far all | mean G,14.4,180.1,2.2
+far all | mean G,13.4,183.1,4.7
+far G<16 | mean G,-6.3,214.1,-71.3
+far G<16 | mean G,5.9,126.8,44.5
+far G<16 | mean G,5.7,288.1,-71.4
+far G16-18 | mean G,-9.0,56.8,66.2
+far G16-18 | mean G,-5.9,356.9,7.6
+far G16-18 | mean G,-5.6,355.1,-5.0
+far G18-20 | mean G,15.9,181.9,2.6
+far G18-20 | mean G,-12.7,3.1,-4.7
+far G18-20 | mean G,12.5,180.1,2.2
+far G>20 | mean G,-18.2,4.9,-5.2
+far G>20 | mean G,16.8,186.6,5.7
+far G>20 | mean G,16.1,182.4,6.4
+far blue | mean G,-20.1,1.1,1.3
+far blue | mean G,19.6,179.3,-1.7
+far blue | mean G,16.5,209.8,-3.4
+far red | mean G,-18.4,1.9,-2.6
+far red | mean G,15.3,183.1,4.7
+far red | mean G,-14.4,3.7,-3.0
+all | mean RUWE,13.0,3.1,-4.7
+all | mean RUWE,11.4,1.9,-2.6
+all | mean RUWE,-11.2,181.3,4.3
+near all | mean RUWE,-12.7,183.1,4.7
+near all | mean RUWE,10.8,1.3,-4.3
+near all | mean RUWE,-9.9,184.9,5.2
+near G<16 | mean RUWE,-10.2,0.6,-6.0
+near G<16 | mean RUWE,8.1,182.4,6.4
+near G<16 | mean RUWE,-8.0,3.1,-4.7
+near G16-18 | mean RUWE,11.2,1.9,-2.6
+near G16-18 | mean RUWE,-10.8,180.1,2.2
+near G16-18 | mean RUWE,8.6,355.8,-3.3
+near G18-20 | mean RUWE,-11.1,123.6,44.7
+near G18-20 | mean RUWE,11.1,303.2,-43.3
+near G18-20 | mean RUWE,-9.2,79.8,-0.5
+near G>20 | mean RUWE,6.9,3.1,-4.7
+near G>20 | mean RUWE,-4.4,123.6,44.7
+near G>20 | mean RUWE,-3.9,219.8,-65.2
+near blue | mean RUWE,9.1,177.0,-0.2
+near blue | mean RUWE,8.7,29.8,19.2
+near blue | mean RUWE,7.1,182.4,0.8
+near red | mean RUWE,-15.2,183.1,4.7
+near red | mean RUWE,12.4,1.3,-4.3
+near red | mean RUWE,-12.0,184.9,5.2
+mid all | mean RUWE,-7.0,0.6,-0.4
+mid all | mean RUWE,6.7,177.0,-0.2
+mid all | mean RUWE,6.6,167.7,-0.8
+mid G<16 | mean RUWE,-8.1,0.6,-6.0
+mid G<16 | mean RUWE,7.1,178.3,1.8
+mid G<16 | mean RUWE,-7.1,0.6,-0.4
+mid G16-18 | mean RUWE,9.5,280.1,-33.1
+mid G16-18 | mean RUWE,-8.4,2.9,1.0
+mid G16-18 | mean RUWE,8.3,177.0,-0.2
+mid G18-20 | mean RUWE,-6.4,336.6,-0.6
+mid G18-20 | mean RUWE,6.2,167.7,-0.8
+mid G18-20 | mean RUWE,-6.1,347.1,-1.0
+mid G>20 | mean RUWE,-7.2,355.1,-5.0
+mid G>20 | mean RUWE,-6.2,50.3,68.9
+mid G>20 | mean RUWE,-6.2,2.4,-6.4
+mid blue | mean RUWE,20.4,180.1,2.2
+mid blue | mean RUWE,-20.2,357.0,0.2
+mid blue | mean RUWE,20.1,180.6,0.4
+mid red | mean RUWE,-8.1,0.6,-0.4
+mid red | mean RUWE,-7.0,2.4,-0.8
+mid red | mean RUWE,6.8,177.0,-0.2
+far all | mean RUWE,9.0,40.5,1.0
+far all | mean RUWE,7.5,170.1,-2.6
+far all | mean RUWE,7.2,181.6,-3.1
+far G<16 | mean RUWE,-9.2,222.2,-0.3
+far G<16 | mean RUWE,8.8,40.5,1.0
+far G<16 | mean RUWE,-7.8,218.8,-1.7
+far G16-18 | mean RUWE,17.1,40.5,1.0
+far G16-18 | mean RUWE,-15.6,222.2,-0.3
+far G16-18 | mean RUWE,10.4,40.1,-0.8
+far G18-20 | mean RUWE,-7.5,220.5,-1.0
+far G18-20 | mean RUWE,6.1,179.3,-1.7
+far G18-20 | mean RUWE,-5.9,29.8,3.4
+far G>20 | mean RUWE,5.8,175.1,5.0
+far G>20 | mean RUWE,5.2,0.6,-0.4
+far G>20 | mean RUWE,-5.0,152.8,76.4
+far blue | mean RUWE,-12.0,89.2,0.6
+far blue | mean RUWE,-10.5,291.6,-1.3
+far blue | mean RUWE,-9.2,301.2,-3.6
+far red | mean RUWE,-10.0,220.5,-1.0
+far red | mean RUWE,7.6,42.2,0.3
+far red | mean RUWE,6.9,353.3,0.6
+all | mean excess noise,13.1,120.5,-21.0
+all | mean excess noise,-6.3,217.3,-87.7
+all | mean excess noise,5.7,164.6,53.3
+near all | mean excess noise,-9.2,239.2,-0.2
+near all | mean excess noise,-8.7,142.4,0.4
+near all | mean excess noise,-8.4,269.2,-0.6
+near G<16 | mean excess noise,22.6,209.8,-19.2
+near G<16 | mean excess noise,11.7,352.6,17.1
+near G<16 | mean excess noise,9.3,28.1,4.1
+near G16-18 | mean excess noise,17.8,209.8,-19.2
+near G16-18 | mean excess noise,-13.6,183.1,4.7
+near G16-18 | mean excess noise,13.1,3.7,-3.0
+near G18-20 | mean excess noise,-10.8,123.2,43.3
+near G18-20 | mean excess noise,10.6,303.6,-44.7
+near G18-20 | mean excess noise,-9.6,100.8,35.3
+near G>20 | mean excess noise,4.1,59.2,0.2
+near G>20 | mean excess noise,-3.9,355.1,-5.0
+near G>20 | mean excess noise,-3.7,218.5,-31.7
+near blue | mean excess noise,10.0,245.9,3.1
+near blue | mean excess noise,-9.4,64.1,-2.8
+near blue | mean excess noise,8.9,247.7,3.4
+near red | mean excess noise,-9.7,239.2,-0.2
+near red | mean excess noise,-9.1,142.4,0.4
+near red | mean excess noise,-8.8,2.4,-6.4
+mid all | mean excess noise,-13.0,1.9,-2.6
+mid all | mean excess noise,11.6,175.8,3.3
+mid all | mean excess noise,11.4,181.3,4.3
+mid G<16 | mean excess noise,15.8,32.0,4.5
+mid G<16 | mean excess noise,-15.6,206.4,-4.8
+mid G<16 | mean excess noise,15.3,37.1,2.4
+mid G16-18 | mean excess noise,-20.0,215.0,-1.3
+mid G16-18 | mean excess noise,20.0,36.7,0.6
+mid G16-18 | mean excess noise,19.0,31.6,2.7
+mid G18-20 | mean excess noise,-11.9,3.1,-4.7
+mid G18-20 | mean excess noise,-11.7,4.9,-5.2
+mid G18-20 | mean excess noise,9.5,359.3,1.7
+mid G>20 | mean excess noise,-5.9,355.1,-5.0
+mid G>20 | mean excess noise,5.1,173.3,4.8
+mid G>20 | mean excess noise,4.7,4.7,0.5
+mid blue | mean excess noise,24.5,145.7,-1.0
+mid blue | mean excess noise,-24.3,323.9,2.3
+mid blue | mean excess noise,23.5,144.1,-0.3
+mid red | mean excess noise,14.2,181.9,2.6
+mid red | mean excess noise,11.2,183.1,4.7
+mid red | mean excess noise,-11.2,0.1,-2.2
+far all | mean excess noise,-16.3,1.9,-2.6
+far all | mean excess noise,-13.2,0.1,-2.2
+far all | mean excess noise,-12.4,3.7,-3.0
+far G<16 | mean excess noise,-12.0,147.4,0.3
+far G<16 | mean excess noise,-12.0,135.1,-0.0
+far G<16 | mean excess noise,-11.4,147.3,-1.8
+far G16-18 | mean excess noise,19.3,329.0,0.4
+far G16-18 | mean excess noise,-18.5,145.7,-1.0
+far G16-18 | mean excess noise,-17.8,144.1,-0.3
+far G18-20 | mean excess noise,17.2,353.3,0.6
+far G18-20 | mean excess noise,16.6,357.0,0.2
+far G18-20 | mean excess noise,-16.3,171.5,-0.7
+far G>20 | mean excess noise,-5.4,355.1,-5.0
+far G>20 | mean excess noise,5.2,59.2,0.2
+far G>20 | mean excess noise,4.8,332.8,-76.4
+far blue | mean excess noise,19.1,207.7,-2.3
+far blue | mean excess noise,-18.9,289.3,-0.6
+far blue | mean excess noise,-17.8,29.8,3.4
+far red | mean excess noise,14.5,181.9,2.6
+far red | mean excess noise,-11.7,0.1,-2.2
+far red | mean excess noise,10.9,183.7,3.0
+near all | mean parallax,7.0,3.8,4.5
+near all | mean parallax,-6.7,185.6,-4.1
+near all | mean parallax,6.7,7.8,5.4
+near G<16 | mean parallax,-8.0,172.6,-17.1
+near G<16 | mean parallax,7.1,168.3,63.5
+near G<16 | mean parallax,6.4,182.3,65.2
+near G16-18 | mean parallax,5.3,166.8,-24.4
+near G16-18 | mean parallax,5.1,352.6,17.1
+near G16-18 | mean parallax,4.8,166.9,-22.6
+near G18-20 | mean parallax,12.0,355.1,-5.0
+near G18-20 | mean parallax,-12.0,177.0,5.3
+near G18-20 | mean parallax,11.6,355.8,-3.3
+near G>20 | mean parallax,-9.5,181.9,2.6
+near G>20 | mean parallax,7.7,352.5,4.3
+near G>20 | mean parallax,-7.7,174.0,3.1
+near blue | mean parallax,15.9,180.7,-21.9
+near blue | mean parallax,-15.0,358.7,22.1
+near blue | mean parallax,-14.6,352.0,37.3
+near red | mean parallax,-6.3,183.8,-4.5
+near red | mean parallax,5.9,7.8,5.4
+near red | mean parallax,-5.8,187.4,-3.6
+mid all | mean parallax,-6.2,306.8,-44.5
+mid all | mean parallax,-5.9,0.1,-2.2
+mid all | mean parallax,5.4,181.9,2.6
+mid G<16 | mean parallax,-9.3,27.7,2.3
+mid G<16 | mean parallax,-6.9,27.3,0.5
+mid G<16 | mean parallax,6.7,210.7,0.9
+mid G16-18 | mean parallax,7.7,126.8,44.5
+mid G16-18 | mean parallax,6.5,207.7,-2.3
+mid G16-18 | mean parallax,5.5,181.6,-3.1
+mid G18-20 | mean parallax,5.3,126.8,44.5
+mid G18-20 | mean parallax,4.7,307.0,-70.5
+mid G18-20 | mean parallax,-4.5,36.7,0.6
+mid G>20 | mean parallax,5.7,122.5,-60.5
+mid G>20 | mean parallax,-5.6,73.2,-51.6
+mid G>20 | mean parallax,-5.6,152.6,72.6
+mid blue | mean parallax,-13.6,36.7,0.6
+mid blue | mean parallax,-12.4,27.7,2.3
+mid blue | mean parallax,11.0,206.0,-3.0
+mid red | mean parallax,-6.7,1.9,-2.6
+mid red | mean parallax,-6.3,280.1,-33.1
+mid red | mean parallax,-6.0,0.1,-2.2
+far all | mean parallax,-9.2,134.2,-31.9
+far all | mean parallax,8.4,1.9,-2.6
+far all | mean parallax,7.8,3.1,-4.7
+far G<16 | mean parallax,-8.6,161.1,-49.7
+far G<16 | mean parallax,6.8,306.8,-44.5
+far G<16 | mean parallax,-6.1,56.8,66.2
+far G16-18 | mean parallax,8.8,177.0,-0.2
+far G16-18 | mean parallax,-8.5,350.9,-1.0
+far G16-18 | mean parallax,-8.3,351.5,0.7
+far G18-20 | mean parallax,14.1,173.3,4.8
+far G18-20 | mean parallax,-13.6,358.8,-5.6
+far G18-20 | mean parallax,-13.0,354.0,-3.1
+far G>20 | mean parallax,-14.7,1.9,-2.6
+far G>20 | mean parallax,9.2,175.8,3.3
+far G>20 | mean parallax,8.1,174.0,3.1
+far blue | mean parallax,23.8,333.6,2.5
+far blue | mean parallax,22.8,29.8,3.4
+far blue | mean parallax,-22.3,181.1,-1.3
+far red | mean parallax,-9.3,181.9,2.6
+far red | mean parallax,-8.5,183.1,4.7
+far red | mean parallax,8.0,0.1,-2.2
+all | scanning law (obs/src),-20.1,236.8,-66.2
+all | scanning law (obs/src),14.1,216.4,42.9
+all | scanning law (obs/src),12.8,281.8,-83.9
