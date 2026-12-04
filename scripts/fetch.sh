@@ -30,7 +30,7 @@ CODE=$(curl -s --max-time 300 --retry 3 --retry-delay 30 -b "$JAR" -D "$HDR" -o 
   --data-urlencode "REQUEST=doQuery" --data-urlencode "LANG=ADQL" \
   --data-urlencode "FORMAT=csv" --data-urlencode "PHASE=RUN" \
   --data-urlencode "QUERY=$QUERY") || { echo "curl could not reach the archive (exit $?) for $SQL" >&2; exit 1; }
-JOB=$(grep -i '^location:' "$HDR" | head -1 | sed 's/^[Ll]ocation: *//' | tr -d '\r')
+JOB=$(grep -i '^location:' "$HDR" | head -1 | sed 's/^[Ll]ocation: *//' | tr -d '\r' || true)
 if [[ -z "$JOB" ]]; then   # some servers answer 200 with the job XML instead of a redirect
   ID=$(grep -o '<uws:jobId>[^<]*' "$RESP" | sed 's/.*>//' || true)
   [[ -n "$ID" ]] && JOB="$TAP/tap/async/$ID"
