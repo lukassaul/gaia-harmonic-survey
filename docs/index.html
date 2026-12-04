@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia 天图 · Gaia Maps — 天球的无先验谐波巡天</title>
+<meta name="description" content="An agnostic spherical-harmonic survey of the Gaia catalogue: every measured quantity mapped and spectrally decomposed. Lukas Saul, Hefei University of Technology.">
+<style>
+  :root { --bg:#0b0d12; --panel:#141821; --line:#252b38; --ink:#e7e9ee; --dim:#9aa3b5; --acc:#ffd166; --acc2:#8ecae6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+         font-family: "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body.lang-zh [lang="en"] { display:none !important; }
+  body.lang-en [lang="zh"] { display:none !important; }
+  a { color:var(--acc2); }
+  header { position:sticky; top:0; z-index:10; background:rgba(11,13,18,.92); backdrop-filter:blur(6px);
+           border-bottom:1px solid var(--line); }
+  .bar { max-width:1200px; margin:0 auto; padding:.6rem 1.2rem; display:flex; align-items:center; gap:1rem; }
+  .brand { font-weight:700; letter-spacing:.02em; }
+  .brand small { color:var(--dim); font-weight:400; margin-left:.5rem; }
+  nav { margin-left:auto; display:flex; gap:1rem; font-size:.92rem; }
+  nav a { color:var(--dim); text-decoration:none; } nav a:hover { color:var(--ink); }
+  .lang { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .lang button { background:none; border:0; color:var(--dim); padding:.25rem .8rem; cursor:pointer; font:inherit; font-size:.88rem; }
+  .lang button.on { background:var(--acc); color:#111; }
+  main { max-width:1200px; margin:0 auto; padding:0 1.2rem 4rem; }
+  .hero { margin:1.6rem 0 1rem; }
+  .hero h1 { font-size:clamp(1.6rem,3.4vw,2.5rem); margin:.2rem 0 .4rem; line-height:1.25; }
+  .hero p.lead { color:var(--dim); max-width:60rem; margin:0 0 1rem; font-size:1.05rem; }
+  figure { margin:0; }
+  .heroimg img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  .heroimg figcaption, .card figcaption { color:var(--dim); font-size:.9rem; margin-top:.5rem; }
+  h2 { margin:3rem 0 1rem; font-size:1.45rem; border-left:4px solid var(--acc); padding-left:.7rem; }
+  h3 { margin:1.6rem 0 .5rem; font-size:1.1rem; color:var(--acc2); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.2rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.8rem; }
+  .card img { width:100%; border-radius:6px; display:block; cursor:zoom-in; background:#fff; }
+  .card h4 { margin:.6rem 0 .2rem; font-size:1rem; }
+  .wide { grid-column:1/-1; }
+  .gal { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.8rem; }
+  .gal a { display:block; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+           text-decoration:none; color:var(--ink); font-size:.86rem; }
+  .gal img { width:100%; height:150px; object-fit:cover; object-position:top; display:block; background:#fff; }
+  .gal span { display:block; padding:.4rem .55rem; }
+  .gal em { color:var(--dim); font-style:normal; display:block; font-size:.78rem; }
+  .prose { max-width:60rem; }
+  .prose li { margin:.3rem 0; }
+  .credits { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; font-size:.93rem; }
+  .credits p { margin:.5rem 0; }
+  .ack { color:var(--dim); font-size:.86rem; }
+  code { background:#1d2230; padding:.05rem .35rem; border-radius:4px; font-size:.9em; }
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; z-index:50; overflow:auto; cursor:zoom-out; }
+  #lightbox img { display:block; margin:2rem auto; max-width:96vw; background:#fff; }
+  #lightbox p { text-align:center; color:var(--dim); }
+  footer { border-top:1px solid var(--line); color:var(--dim); font-size:.85rem; }
+  footer .bar { display:block; }
+  @media (max-width:720px) { nav { display:none; } }
+</style>
+</head>
+<body class="lang-zh">
+<header>
+  <div class="bar">
+    <div class="brand"><span lang="zh">Gaia 天图</span><span lang="en">Gaia Maps</span><small lang="zh">无先验谐波巡天</small><small lang="en">an agnostic harmonic survey</small></div>
+    <nav>
+      <a href="#highlights"><span lang="zh">精选</span><span lang="en">Highlights</span></a>
+      <a href="#about"><span lang="zh">简介</span><span lang="en">About</span></a>
+      <a href="#gallery"><span lang="zh">全部图集</span><span lang="en">Full gallery</span></a>
+      <a href="#credits"><span lang="zh">致谢</span><span lang="en">Credits</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="b-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="b-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <h1 lang="zh">不预设答案地看天空：<br>18 亿颗恒星的球谐分解</h1>
+  <h1 lang="en">Looking at the sky without deciding what to look for:<br>a harmonic decomposition of 1.8 billion stars</h1>
+  <p class="lead" lang="zh">我们把 ESA Gaia 星表中能测量的每一个量——恒星密度、颜色、星等、视差、自行及其弥散、天测质量——按距离、亮度和颜色分组，逐一画成全天图并做球谐（空间频谱）分解，然后比较它们彼此之间的异同，寻找任何出乎意料的结构。</p>
+  <p class="lead" lang="en">We take every quantity the ESA Gaia catalogue measures — star density, colour, brightness, parallax, proper motion and its dispersion, astrometric quality — split it by distance, brightness and colour, map each one over the whole sky, decompose it into spherical harmonics, and compare all the maps with one another, looking for anything that doesn't fit.</p>
+  <figure class="heroimg">
+    <img src="img/hl/templates.jpg" alt="Six all-sky maps from Gaia DR3 in Galactic coordinates" onclick="zoom('img/full/pass1__01_templates_galactic.jpg')">
+    <figcaption lang="zh">Gaia DR3 全天图（银道坐标，中心为银心）：恒星密度、平均星等、平均颜色、扫描规律（每源观测次数）、平均 RUWE、平均天测超额噪声。银盘、尘埃带、麦哲伦云、球状星团，以及 Gaia 自身的扫描图案都清晰可见。点击放大。</figcaption>
+    <figcaption lang="en">Gaia DR3 all-sky maps (Galactic coordinates, Galactic centre in the middle): star density, mean magnitude, mean colour, the scanning law (observations per source), mean RUWE, mean astrometric excess noise. The disc, dust lanes, Magellanic Clouds, globular clusters and Gaia's own scanning pattern are all visible. Click to enlarge.</figcaption>
+  </figure>
+</section>
+
+<h2 id="highlights"><span lang="zh">精选</span><span lang="en">Highlights</span></h2>
+<div class="grid">
+  <figure class="card wide">
+    <img src="img/hl/sagittarius.jpg" alt="Sagittarius dwarf galaxy found in a colour map" onclick="zoom('img/full/sagittarius__sagittarius.jpg')">
+    <h4 lang="zh">盲搜中找到的人马座矮星系</h4><h4 lang="en">A galaxy found blind: the Sagittarius dwarf</h4>
+    <figcaption lang="zh">在“远距离、G&gt;20 星等”这一组的平均颜色图中，银河系核球下方有一条向南延伸的细长蓝色条带。条带内恒星的平均自行明显偏向人马座矮星系的自行，两个分量独立给出约 30% 的成员比例。这是一个正在被银河系撕裂的卫星星系，在没有任何先验的情况下被发现。</figcaption>
+    <figcaption lang="en">In the mean-colour map of distant, faint (G&gt;20) stars, a narrow blue strip points south from the Galactic bulge. Stars in the strip move differently from the surrounding field, pulled toward the known motion of the Sagittarius dwarf galaxy; both proper-motion components independently give a member fraction of about 30%. A satellite galaxy being torn apart by the Milky Way, picked out with no prior.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/shared.jpg" alt="Patterns shared across all maps" onclick="zoom('img/full/battery__components.jpg')">
+    <h4 lang="zh">所有天图共有的模式</h4><h4 lang="en">Patterns shared by all maps</h4>
+    <figcaption lang="zh">对 174 张标量天图做加权主成分分析，数据自己选出的共同空间模式：银盘与尘埃、纬度与拥挤度、扫描规律等。每张图减去这些共同模式后的“残差”，就是它独有的结构。</figcaption>
+    <figcaption lang="en">A weighted principal-component analysis of 174 scalar maps: the spatial patterns the data itself picks out as common — disc and dust, latitude and crowding, the scanning law. What each map has left after removing these is its own structure.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/odd.jpg" alt="Antisymmetric patterns" onclick="zoom('img/full/oddatlas__components.jpg')">
+    <h4 lang="zh">奇宇称部分：不受扫描影响的天空</h4><h4 lang="en">The odd part: a scanning-free sky</h4>
+    <figcaption lang="zh">Gaia 每次扫描都是一个大圆，天球上任意一点与其对跖点的覆盖完全相同，因此仪器效应在 f(n)−f(−n) 中精确抵消。剩下的是真正“单侧”的结构：银心与反银心的差异、麦哲伦云（及其镜像）、偏离银道面的尘埃。</figcaption>
+    <figcaption lang="en">Every Gaia scan is a great circle, so any point and its antipode get identical coverage, and instrumental effects cancel exactly in f(n) − f(−n). What survives is genuinely one-sided structure: centre-versus-anticentre, the Magellanic Clouds (with their mirror ghosts), dust above and below the plane.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/apex.jpg" alt="Solar apex in proper motions" onclick="zoom('img/full/oddatlas__vectors.jpg')">
+    <h4 lang="zh">太阳的奔赴点与背离点</h4><h4 lang="en">Where the Sun is heading</h4>
+    <figcaption lang="zh">近、中、远三个距离壳层中平均自行的“干净”部分。两个暗区是太阳运动的奔赴点和背离点——那里的恒星沿视线方向运动，在天空上几乎不动。</figcaption>
+    <figcaption lang="en">The scanning-free part of the mean proper motion in three distance shells. The two dark regions are the apex and antapex of the Sun's motion: stars there move along our line of sight and barely move across the sky.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/rings.jpg" alt="Scanning-law rings in astrometric noise" onclick="zoom('img/full/battery__zoom_mid_G18-20_excess_noise.jpg')">
+    <h4 lang="zh">望远镜留下的指纹</h4><h4 lang="en">The telescope's fingerprints</h4>
+    <figcaption lang="zh">天测超额噪声图中的圆环，与 Gaia 扫描规律中观测次数堆积的环带逐像素相关（r = −0.75）：观测越多，噪声越低。识别并分离这类仪器效应，是寻找真正天体信号的前提。</figcaption>
+    <figcaption lang="en">Rings in the astrometric excess-noise map line up pixel by pixel with the bands where Gaia's observations pile up (r = −0.75): more looks, less noise. Recognising and separating effects like this is the precondition for trusting anything else.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/quasar.jpg" alt="Quasar proper-motion power vs noise" onclick="zoom('img/full/pass2__a_qso_vsh_vs_noise.jpg')">
+    <h4 lang="zh">类星体：测量银河系中的加速度</h4><h4 lang="en">Quasars: measuring our own acceleration</h4>
+    <figcaption lang="zh">160 万颗类星体的视自行做矢量球谐分解。偶极“滑移”项为 5.4 ± 0.4 微角秒/年，指向银心——这是太阳绕银河系运动的加速度造成的长期光行差，与已发表值一致。其余超出噪声的功率集中在与扫描对称的分量中，属于仪器系统误差。</figcaption>
+    <figcaption lang="en">Vector-harmonic decomposition of the apparent motions of 1.6 million quasars. The dipole "glide" is 5.4 ± 0.4 μas/yr toward the Galactic centre: secular aberration from the Sun's acceleration around the Galaxy, matching the published value. The rest of the excess power sits in the scanning-symmetric sector, i.e. instrumental systematics.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/colours.jpg" alt="Per-star colour distributions" onclick="zoom('img/full/starhist__bp_rp.jpg')">
+    <h4 lang="zh">十八亿颗星的颜色分布</h4><h4 lang="en">Colour distributions of 1.8 billion stars</h4>
+    <figcaption lang="zh">每个亮度区间内，48 个天区的单星颜色分布（蓝线靠近银道面，红线为高银纬）。尘埃红化、主序拐点与红团簇双峰，以及偏离最大的麦哲伦云区域一目了然。</figcaption>
+    <figcaption lang="en">Per-star colour distributions in 48 sky regions for each brightness range (blue lines near the plane, red at high latitude). Dust reddening, the turnoff/red-clump double peak, and the Magellanic Clouds as the most different region all stand out.</figcaption>
+  </figure>
+  <figure class="card">
+    <img src="img/hl/pm.jpg" alt="Mean proper motion maps" onclick="zoom('img/full/battery__sheets__mean_PM.jpg')">
+    <h4 lang="zh">平均自行：原始与残差</h4><h4 lang="en">Mean proper motion: raw and residual</h4>
+    <figcaption lang="zh">每个分组的平均自行（颜色为速率，箭头为方向），以及减去所有分组共有的运动模式后的残差和矢量球谐功率谱。</figcaption>
+    <figcaption lang="en">Mean proper motion per bin (colour = speed, arrows = direction), the residual after removing motion patterns shared across bins, and the vector-harmonic spectra.</figcaption>
+  </figure>
+</div>
+
+<h2 id="about"><span lang="zh">简介</span><span lang="en">About the survey</span></h2>
+<div class="prose">
+  <div lang="zh">
+    <p>大多数天文研究从一个假设出发：先决定要找什么，再去数据中验证。本项目反其道而行之——对 Gaia 测量的一切量一视同仁，用同一套统计工具处理，先看数据呈现出什么，之后再去命名和解释。</p>
+    <h3>方法</h3>
+    <ul>
+      <li><b>服务器端聚合：</b>在 Gaia 档案库中把全部约 18 亿个源按 HEALPix 像素（约 1.8°）聚合成各阶矩（Σx、Σx²、Σx³、Σx⁴ 及交叉项），按距离壳层、星等、颜色和光谱分类分组。无需下载星表本身。</li>
+      <li><b>谐波分解：</b>标量图计算角功率谱 C<sub>ℓ</sub>；自行等矢量场分解为球极（S）与环向（T）矢量球谐。</li>
+      <li><b>共享模式扣除：</b>对所有天图做主成分分析，减去它们共有的空间模式，得到每张图独有的残差。</li>
+      <li><b>对跖宇称：</b>Gaia 的扫描使仪器效应对 n → −n 对称；只保留反对称部分即可得到不受扫描影响的天图。</li>
+      <li><b>单点统计：</b>像素值直方图与逐星分布直方图，寻找尾部与形状异常。</li>
+    </ul>
+    <h3>现状</h3>
+    <p>Gaia DR3 的探索阶段已完成：在约 2° 的分辨率下，所有显著结构都有已知解释（银河系结构、尘埃、麦哲伦云、球状星团、人马座矮星系，以及 Gaia 的扫描规律与视差零点误差）。Gaia DR4（2026 年 12 月发布）的数据已下载但保持封存；我们先根据 DR3 写下可检验的预测并公开提交，再打开 DR4 进行检验。详见 <a href="https://github.com/lukassaul/gaia-harmonic-survey/blob/main/PROTOCOL.md">分析协议</a>。</p>
+  </div>
+  <div lang="en">
+    <p>Most astronomy starts from a hypothesis: decide what to look for, then test it. This project goes the other way. Every quantity Gaia measures is treated the same and run through the same statistics; we look at what the data shows first, and name and explain things afterwards.</p>
+    <h3>Method</h3>
+    <ul>
+      <li><b>Server-side aggregation:</b> on the Gaia archive, all ~1.8 billion sources are summed into per-pixel moments (Σx, Σx², Σx³, Σx⁴ and cross terms) on a HEALPix grid (~1.8°), split by distance shell, magnitude, colour and spectral class. The catalogue itself is never downloaded.</li>
+      <li><b>Harmonic decomposition:</b> angular power spectra C<sub>ℓ</sub> for scalar maps; spheroidal (S) and toroidal (T) vector spherical harmonics for proper-motion fields.</li>
+      <li><b>Shared-mode removal:</b> a principal-component analysis across all maps finds the patterns they share; subtracting them leaves each map's own structure.</li>
+      <li><b>Antipodal parity:</b> Gaia's scanning makes instrumental effects symmetric under n → −n; keeping only the antisymmetric part gives scanning-free maps.</li>
+      <li><b>One-point statistics:</b> pixel-value and per-star histograms, looking for tails and changes of shape.</li>
+    </ul>
+    <h3>Status</h3>
+    <p>The Gaia DR3 exploration is complete: at ~2° resolution, every prominent structure has a known explanation (Galactic structure, dust, the Magellanic Clouds, globular clusters, the Sagittarius dwarf, and Gaia's scanning law and parallax zero-point). Gaia DR4 (released December 2026) has been downloaded but kept sealed; testable predictions derived from DR3 were committed publicly before DR4 is opened. See the <a href="https://github.com/lukassaul/gaia-harmonic-survey/blob/main/PROTOCOL.md">analysis protocol</a>.</p>
+  </div>
+  <h3 lang="zh">读图须知</h3><h3 lang="en">Reading the figures</h3>
+  <ul lang="zh">
+    <li>天图均为银道坐标的 Mollweide 投影，中心为银心，银经向左增大。</li>
+    <li>功率谱中橙线高于蓝线，表示扣除共享模式在该尺度上反而引入了结构——这本身也是信息。</li>
+    <li>奇宇称图中每个结构都会出现两次：真实位置一次，对跖点处符号相反再出现一次。</li>
+    <li>按“测得的视差”划分的近距离壳层，在暗星端主要由测量误差主导。</li>
+  </ul>
+  <ul lang="en">
+    <li>Maps are Mollweide projections in Galactic coordinates, Galactic centre in the middle, longitude increasing to the left.</li>
+    <li>Where an orange spectrum rises above the blue, subtracting the shared modes added structure at that scale — informative in itself.</li>
+    <li>In odd-part maps every feature appears twice: at its true position, and mirrored with flipped sign at the antipode.</li>
+    <li>Distance shells cut on <i>measured</i> parallax are dominated by measurement noise at faint magnitudes.</li>
+  </ul>
+</div>
+
+<h2 id="gallery"><span lang="zh">全部图集</span><span lang="en">Full gallery</span></h2>
+<p class="prose" lang="zh" style="color:var(--dim)">每张图对应一个物理量的所有分组（近/中/远 × 星等 × 颜色）。点击查看全分辨率大图。</p>
+<p class="prose" lang="en" style="color:var(--dim)">Each sheet covers one quantity across all bins (near/mid/far × magnitude × colour). Click for full resolution.</p>
+<div id="gal"></div>
+
+<h2 id="credits"><span lang="zh">致谢与引用</span><span lang="en">Credits &amp; citation</span></h2>
+<div class="credits">
+  <p lang="zh"><b>作者：</b>Lukas Saul，助理教授，合肥工业大学 · <a href="mailto:saul@hfut.edu.cn">saul@hfut.edu.cn</a></p>
+  <p lang="en"><b>Author:</b> Lukas Saul, Assistant Professor, Hefei University of Technology · <a href="mailto:saul@hfut.edu.cn">saul@hfut.edu.cn</a></p>
+  <p lang="zh"><b>数据：</b>欧洲空间局 <a href="https://www.cosmos.esa.int/gaia">Gaia 任务</a>，通过 <a href="https://gea.esac.esa.int/archive/">Gaia 档案库</a>获取（DR3；DR4 待检验）。</p>
+  <p lang="en"><b>Data:</b> the European Space Agency's <a href="https://www.cosmos.esa.int/gaia">Gaia mission</a>, accessed through the <a href="https://gea.esac.esa.int/archive/">Gaia Archive</a> (DR3; DR4 pending).</p>
+  <p class="ack">This work has made use of data from the European Space Agency (ESA) mission <a href="https://www.cosmos.esa.int/gaia">Gaia</a>, processed by the Gaia Data Processing and Analysis Consortium (<a href="https://www.cosmos.esa.int/web/gaia/dpac/consortium">DPAC</a>). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.</p>
+  <p class="ack" lang="zh">本工作使用了欧洲空间局 Gaia 任务的数据，数据由 Gaia 数据处理与分析联盟（DPAC）处理。DPAC 的经费由各国机构提供，特别是参与 Gaia 多边协议的机构。</p>
+  <p class="ack">Gaia Collaboration, Prusti, T., et al. 2016, A&amp;A, 595, A1 (The Gaia mission) · Gaia Collaboration, Vallenari, A., et al. 2023, A&amp;A, 674, A1 (Gaia Data Release 3)</p>
+  <p lang="zh"><b>AI 协作：</b>分析流程、代码与本网站在 Anthropic 的 Claude 协助下完成。</p>
+  <p lang="en"><b>AI collaboration:</b> the analysis pipeline, code and this site were developed with Claude (Anthropic).</p>
+  <p lang="zh"><b>代码与数据：</b><a href="https://github.com/lukassaul/gaia-harmonic-survey">github.com/lukassaul/gaia-harmonic-survey</a> — 全部查询、聚合数据、分析脚本与图像均可复现。图像采用 CC BY 4.0 许可，代码采用 MIT 许可。</p>
+  <p lang="en"><b>Code &amp; data:</b> <a href="https://github.com/lukassaul/gaia-harmonic-survey">github.com/lukassaul/gaia-harmonic-survey</a> — every query, aggregate data file, script and figure is reproducible. Figures CC BY 4.0, code MIT.</p>
+  <p lang="zh"><b>引用方式：</b>Saul, L. 2026, <i>Gaia Maps: an agnostic spherical-harmonic survey of the Gaia catalogue</i>, https://github.com/lukassaul/gaia-harmonic-survey</p>
+  <p lang="en"><b>How to cite:</b> Saul, L. 2026, <i>Gaia Maps: an agnostic spherical-harmonic survey of the Gaia catalogue</i>, https://github.com/lukassaul/gaia-harmonic-survey</p>
+</div>
+</main>
+
+<footer><div class="bar">
+  <span lang="zh">Gaia 天图 · 合肥工业大学 · 数据来自 ESA/Gaia/DPAC</span>
+  <span lang="en">Gaia Maps · Hefei University of Technology · Data: ESA/Gaia/DPAC</span>
+</div></footer>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbimg" alt=""><p><span lang="zh">点击任意处关闭</span><span lang="en">Click anywhere to close</span></p></div>
+
+<script src="gallery.js"></script>
+<script>
+function setLang(l) {
+  document.body.className = 'lang-' + l;
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('b-zh').className = l === 'zh' ? 'on' : '';
+  document.getElementById('b-en').className = l === 'en' ? 'on' : '';
+  try { localStorage.setItem('gaiamaps-lang', l); } catch (e) {}
+}
+function zoom(src) { document.getElementById('lbimg').src = src; document.getElementById('lightbox').style.display = 'block'; window.scrollTo(0, window.scrollY); }
+(function () {
+  var q = new URLSearchParams(location.search).get('lang'), saved = null;
+  try { saved = localStorage.getItem('gaiamaps-lang'); } catch (e) {}
+  setLang(q === 'en' || q === 'zh' ? q : (saved || 'zh'));
+  var root = document.getElementById('gal'), sec = null, grid = null;
+  GALLERY.forEach(function (it) {
+    if (it.sec_en !== sec) {
+      sec = it.sec_en;
+      var h = document.createElement('h3');
+      h.innerHTML = '<span lang="zh">' + it.sec_zh + '</span><span lang="en">' + it.sec_en + '</span>';
+      root.appendChild(h); grid = document.createElement('div'); grid.className = 'gal'; root.appendChild(grid);
+    }
+    var a = document.createElement('a'); a.href = it.full;
+    a.onclick = function (e) { e.preventDefault(); zoom(it.full); };
+    a.innerHTML = '<img loading="lazy" src="' + it.th + '" alt="' + it.en + '"><span><span lang="zh">' + it.zh +
+                  '</span><span lang="en">' + it.en + '</span></span>';
+    grid.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
