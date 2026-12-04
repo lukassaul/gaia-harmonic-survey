@@ -27,7 +27,7 @@ An agnostic, exploratory spatial-spectral decomposition of the celestial sphere 
 DR3 is the exploration set; DR4 (released 2 December 2026) is the confirmation set, downloaded alongside but kept sealed until the DR3 predictions are committed. Fetch with `scripts/fetch.sh` (see `queries/`).
 
 ## Website
-A bilingual (Chinese default / English) gallery is served from `docs/` via GitHub Pages. Rebuild its images with
+A bilingual (Chinese default / English) gallery is served from `docs/` via GitHub Pages at https://skyharmonics.org. Rebuild its images with
 `python scripts/build_site_images.py` after regenerating results.
 
 ## Licence and credit
