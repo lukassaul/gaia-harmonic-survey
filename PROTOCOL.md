@@ -6,8 +6,7 @@
 The survey is descriptive first. Every quantity in every bin is mapped and decomposed with the same battery
 (scalar $C_\ell$ or VSH S/T power, parity sectors, band-pass maps, local-outlier maps, cross-correlation of all
 maps per $\ell$ band). No object class is privileged. **What counts as "unexpected" is deliberately left undefined
-until the atlas has been produced and looked at.** Section 7 below is a provisional draft, to be revised (and the
-revision committed) before DR4 is opened.
+until the atlas has been produced and looked at.** Section 7 holds the DR4 predictions.
 
 ## 1. Data
 - **Exploration:** Gaia DR3 (`gaiadr3.gaia_source`). Look at everything freely; end with a committed list of specific predictions.
@@ -48,14 +47,28 @@ For each bin: $N$, and $\Sigma x$, $\Sigma x^2$ for $x \in \{G, BP-RP, \varpi, \
 - Pixel-shuffle within iso-$N_\text{obs}$ strata, to estimate how much the scanning law can produce.
 - Colour and brightness difference fields are expected to be consistent with noise. Departures are recorded as **systematics**, not physics.
 
-## 7. What counts as a lead
-A feature is promoted to a **lead** only if all of the following hold:
-1. It exceeds the 99th percentile of the bootstrap noise at its $\ell$ (or locally in a band-pass map).
-2. It does not correlate with the scanning-law template ($|r| < 0.1$ in that band).
-3. For a lens-type candidate: it appears in the depth difference **and** is consistent with null in the colour and brightness differences. Static-lens candidates must be curl-free (spheroidal).
-4. It is present in both DR3 and DR4 (static), or is localized in the DR4 − DR3 difference (time-varying).
+## 7. DR4 predictions (committed before DR4 is opened)
+The DR3 exploration found no feature without a known explanation. Each explanation sorted a feature into
+**sky** (should reappear unchanged in DR4: same sky) or **instrument** (should change: 66 vs 34 months of data,
+different scanning coverage, new calibration). Those attributions are the predictions.
 
-Leads are then followed up with DR4 epoch astrometry over the affected region.
+| # | DR3 feature | Attribution | DR4 prediction |
+|---|---|---|---|
+| P1 | Narrow strip in `far G>20 \| mean BP-RP` at l = 4..9, b = -17..-25; mean PM shifted toward (-2.7, -1.35) mas/yr, member fraction f = 0.28-0.30 | Sky: Sagittarius dwarf | Same position and shape; PM shift gives f within +/-0.05 |
+| P2 | Outlier locations in odd and shared-mode residuals: bulge/Baade's window, anticentre/Perseus dust, Orion-Monoceros-CMa, Cygnus X, LMC, SMC | Sky | Same locations among the strongest outliers |
+| P3 | Shared scalar modes 1, 2, 5 (disc/dust, latitude/crowding, fine dust) | Sky (mixed with crowding) | Same patterns (map correlation > 0.8), similar variance shares |
+| P4 | Shared mode 7 (scanning law) and the scanning-law rings in excess-noise maps | Instrument | Pattern changes (correlation with DR3 mode 7 < 0.5) |
+| P5 | Ecliptic-symmetric lobes in far/faint `mean parallax` | Instrument: parallax zero-point | Different shape and smaller amplitude |
+| P6 | Selection-effect lobes in near/faint `mean parallax` (cut on noisy parallax) | Instrument + selection | Weaker (smaller DR4 parallax errors) |
+| P7 | Quasar glide 5.4 +/- 0.4 uas/yr toward (l, b) = (2.5, 1.3) deg | Sky: Galactic acceleration | Same direction (within 2 sigma) and amplitude, smaller error |
+| P8 | Quasar VSH excess in the scanning sector (S even l, T odd l) up to 15x noise | Instrument | Lower power-to-noise in that sector |
+| P9 | Quasar clean sector (S odd, T even, l >= 2) consistent with noise after \|b\| > 20 masking | Noise | Still consistent with noise |
+
+**Generic rule (agnostic).** The battery code is frozen at the commit containing this section. It is run on DR4
+unchanged. For every quantity and bin, DR4 - DR3 difference maps are made (both robust-standardized), and any
+feature that appears in only one release above the noise (noise estimated from the spread of difference values
+over the sky, robust z > 5 over at least 4 adjacent pixels) is flagged for follow-up, whatever its nature.
+A prediction above that fails is reported as such, not reinterpreted.
 
 ## 8. Not done blind
 Comparison with known objects (catalogues of clusters, streams, dust maps, lens systems) happens **after** sections 5–7 have been run and their results committed.
@@ -63,4 +76,5 @@ Comparison with known objects (catalogues of clusters, streams, dust maps, lens 
 ## Amendment log
 | Date | Commit | Change | Reason |
 |---|---|---|---|
+| 2026-12-04 | — | Section 7 replaced by DR4 prediction table + generic difference rule | Predictions derived from DR3 sky/instrument attributions |
 | 2026-12-03 | — | Added section 0: descriptive battery first; definition of "unexpected" deferred | Avoid hypothesis-driven drift (e.g. quasar focus) during exploration |
