@@ -1,0 +1,175 @@
+map,R2_scan,t_even_before,t_even_after,verdict
+all | log density,0.175,4.843,6.454,even excess remains
+all | mean G,0.345,3.92,-1.208,explained by scan geometry
+all | mean BP-RP,0.145,4.923,4.118,even excess remains
+all | scanning law (obs/src),0.993,7.176,6.288,even excess remains
+all | mean RUWE,0.444,4.005,2.956,explained by scan geometry
+all | mean excess noise,0.312,5.945,6.481,even excess remains
+near all | log density,0.189,4.87,6.559,even excess remains
+near all | mean parallax,0.204,5.601,6.64,even excess remains
+near all | mean G,0.206,4.006,5.332,even excess remains
+near all | mean BP-RP,0.175,3.982,4.621,even excess remains
+near all | PM dispersion,0.149,4.451,5.553,even excess remains
+near all | PM kurtosis,0.007,1.156,1.285,no zig-zag
+near all | mean RUWE,0.35,5.811,5.614,even excess remains
+near all | mean excess noise,0.394,5.427,5.005,even excess remains
+near G<16 | log density,0.199,5.644,6.706,even excess remains
+near G<16 | mean parallax,0.155,5.216,6.167,even excess remains
+near G<16 | mean G,0.137,4.902,3.464,even excess remains
+near G<16 | mean BP-RP,0.148,6.426,6.459,even excess remains
+near G<16 | PM dispersion,0.061,4.202,4.898,even excess remains
+near G<16 | PM kurtosis,0.013,1.999,2.278,no zig-zag
+near G<16 | mean RUWE,0.372,6.168,6.027,even excess remains
+near G<16 | mean excess noise,0.45,5.431,4.722,even excess remains
+near G16-18 | log density,0.194,5.258,6.713,even excess remains
+near G16-18 | mean parallax,0.159,4.935,6.186,even excess remains
+near G16-18 | mean G,0.016,1.271,0.687,no zig-zag
+near G16-18 | mean BP-RP,0.145,5.517,6.284,even excess remains
+near G16-18 | PM dispersion,0.148,4.221,5.231,even excess remains
+near G16-18 | PM kurtosis,0.01,2.521,2.553,no zig-zag
+near G16-18 | mean RUWE,0.309,2.862,3.648,no zig-zag
+near G16-18 | mean excess noise,0.46,6.24,5.373,even excess remains
+near G18-20 | log density,0.184,5.17,6.64,even excess remains
+near G18-20 | mean parallax,0.176,4.953,6.452,even excess remains
+near G18-20 | mean G,0.211,4.004,5.4,even excess remains
+near G18-20 | mean BP-RP,0.217,4.818,4.581,even excess remains
+near G18-20 | PM dispersion,0.186,4.681,6.104,even excess remains
+near G18-20 | PM kurtosis,0.005,-0.502,-0.596,no zig-zag
+near G18-20 | mean RUWE,0.344,4.525,4.532,even excess remains
+near G18-20 | mean excess noise,0.332,5.434,4.173,even excess remains
+near G>20 | log density,0.199,4.872,6.454,even excess remains
+near G>20 | mean parallax,0.551,6.565,6.505,even excess remains
+near G>20 | mean G,0.833,6.755,6.465,even excess remains
+near G>20 | mean BP-RP,0.209,1.39,0.203,no zig-zag
+near G>20 | PM dispersion,0.188,4.91,6.072,even excess remains
+near G>20 | PM kurtosis,0.009,0.056,-0.233,no zig-zag
+near G>20 | mean RUWE,0.458,4.713,0.799,explained by scan geometry
+near G>20 | mean excess noise,0.602,2.547,-3.055,no zig-zag
+near blue | log density,0.134,5.779,6.434,even excess remains
+near blue | mean parallax,0.084,3.889,4.424,even excess remains
+near blue | mean G,0.238,2.944,3.495,no zig-zag
+near blue | mean BP-RP,0.126,3.91,4.726,even excess remains
+near blue | PM dispersion,0.082,3.232,3.824,even excess remains
+near blue | PM kurtosis,0.021,-0.219,0.009,no zig-zag
+near blue | mean RUWE,0.3,6.272,5.972,even excess remains
+near blue | mean excess noise,0.104,3.803,4.501,even excess remains
+near red | log density,0.192,4.932,6.601,even excess remains
+near red | mean parallax,0.217,5.57,6.67,even excess remains
+near red | mean G,0.248,4.763,5.904,even excess remains
+near red | mean BP-RP,0.196,4.03,5.604,even excess remains
+near red | PM dispersion,0.147,4.471,5.537,even excess remains
+near red | PM kurtosis,0.007,1.811,1.943,no zig-zag
+near red | mean RUWE,0.371,5.171,3.988,even excess remains
+near red | mean excess noise,0.463,5.57,4.865,even excess remains
+mid all | log density,0.191,5.169,6.652,even excess remains
+mid all | mean parallax,0.141,5.669,6.375,even excess remains
+mid all | mean G,0.216,-0.133,-1.98,no zig-zag
+mid all | mean BP-RP,0.136,4.991,5.422,even excess remains
+mid all | PM dispersion,0.199,6.012,6.911,even excess remains
+mid all | PM kurtosis,0.051,-0.653,-0.194,no zig-zag
+mid all | mean RUWE,0.343,2.893,3.553,no zig-zag
+mid all | mean excess noise,0.409,5.854,5.129,even excess remains
+mid G<16 | log density,0.193,6.308,6.914,even excess remains
+mid G<16 | mean parallax,0.126,5.416,6.1,even excess remains
+mid G<16 | mean G,0.066,2.562,1.188,no zig-zag
+mid G<16 | mean BP-RP,0.177,6.379,6.602,even excess remains
+mid G<16 | PM dispersion,0.173,4.918,6.545,even excess remains
+mid G<16 | PM kurtosis,0.032,-0.947,-0.649,no zig-zag
+mid G<16 | mean RUWE,0.305,4.883,5.226,even excess remains
+mid G<16 | mean excess noise,0.637,6.097,4.368,even excess remains
+mid G16-18 | log density,0.189,5.531,6.767,even excess remains
+mid G16-18 | mean parallax,0.128,5.539,6.4,even excess remains
+mid G16-18 | mean G,0.06,1.536,2.376,no zig-zag
+mid G16-18 | mean BP-RP,0.147,6.122,6.26,even excess remains
+mid G16-18 | PM dispersion,0.188,5.51,6.702,even excess remains
+mid G16-18 | PM kurtosis,0.051,-0.688,-0.517,no zig-zag
+mid G16-18 | mean RUWE,0.318,1.682,2.377,no zig-zag
+mid G16-18 | mean excess noise,0.554,6.215,3.655,even excess remains
+mid G18-20 | log density,0.184,4.886,6.565,even excess remains
+mid G18-20 | mean parallax,0.18,5.523,5.904,even excess remains
+mid G18-20 | mean G,0.203,2.843,4.045,no zig-zag
+mid G18-20 | mean BP-RP,0.112,1.944,2.13,no zig-zag
+mid G18-20 | PM dispersion,0.195,5.863,6.813,even excess remains
+mid G18-20 | PM kurtosis,0.04,-1.557,-1.524,no zig-zag
+mid G18-20 | mean RUWE,0.336,2.14,2.354,no zig-zag
+mid G18-20 | mean excess noise,0.44,6.212,4.455,even excess remains
+mid G>20 | log density,0.224,4.839,6.346,even excess remains
+mid G>20 | mean parallax,0.142,1.035,0.075,no zig-zag
+mid G>20 | mean G,0.855,6.433,5.649,even excess remains
+mid G>20 | mean BP-RP,0.138,-0.334,0.579,no zig-zag
+mid G>20 | PM dispersion,0.199,5.379,6.531,even excess remains
+mid G>20 | PM kurtosis,0.019,1.189,1.543,no zig-zag
+mid G>20 | mean RUWE,0.354,3.337,1.281,explained by scan geometry
+mid G>20 | mean excess noise,0.324,0.546,-0.945,no zig-zag
+mid blue | log density,0.138,6.499,6.757,even excess remains
+mid blue | mean parallax,0.203,5.865,5.791,even excess remains
+mid blue | mean G,0.077,4.09,4.174,even excess remains
+mid blue | mean BP-RP,0.195,4.221,6.027,even excess remains
+mid blue | PM dispersion,0.173,5.274,6.574,even excess remains
+mid blue | PM kurtosis,0.028,-1.101,-1.272,no zig-zag
+mid blue | mean RUWE,0.287,3.13,3.748,even excess remains
+mid blue | mean excess noise,0.079,5.913,5.788,even excess remains
+mid red | log density,0.199,5.164,6.671,even excess remains
+mid red | mean parallax,0.175,5.714,6.587,even excess remains
+mid red | mean G,0.448,5.241,5.887,even excess remains
+mid red | mean BP-RP,0.128,4.221,5.679,even excess remains
+mid red | PM dispersion,0.204,6.03,6.913,even excess remains
+mid red | PM kurtosis,0.049,-0.331,0.299,no zig-zag
+mid red | mean RUWE,0.353,3.237,3.783,even excess remains
+mid red | mean excess noise,0.428,5.673,5.774,even excess remains
+far all | log density,0.167,4.801,6.412,even excess remains
+far all | mean parallax,0.697,6.656,6.688,even excess remains
+far all | mean G,0.356,6.564,6.324,even excess remains
+far all | mean BP-RP,0.256,5.653,6.032,even excess remains
+far all | PM dispersion,0.205,5.167,6.475,even excess remains
+far all | PM kurtosis,0.019,-1.829,-1.643,no zig-zag
+far all | mean RUWE,0.323,4.566,2.179,explained by scan geometry
+far all | mean excess noise,0.262,5.0,4.027,even excess remains
+far G<16 | log density,0.161,5.091,6.435,even excess remains
+far G<16 | mean parallax,0.147,3.774,4.966,even excess remains
+far G<16 | mean G,0.044,0.899,0.741,no zig-zag
+far G<16 | mean BP-RP,0.184,5.755,6.257,even excess remains
+far G<16 | PM dispersion,0.069,1.908,1.996,no zig-zag
+far G<16 | PM kurtosis,0.03,0.561,0.376,no zig-zag
+far G<16 | mean RUWE,0.226,3.588,3.566,even excess remains
+far G<16 | mean excess noise,0.328,4.161,0.151,explained by scan geometry
+far G16-18 | log density,0.163,5.46,6.619,even excess remains
+far G16-18 | mean parallax,0.466,5.091,5.305,even excess remains
+far G16-18 | mean G,0.052,-1.349,-1.243,no zig-zag
+far G16-18 | mean BP-RP,0.226,6.323,6.725,even excess remains
+far G16-18 | PM dispersion,0.13,3.838,5.041,even excess remains
+far G16-18 | PM kurtosis,0.049,-0.426,-0.371,no zig-zag
+far G16-18 | mean RUWE,0.266,0.648,0.616,no zig-zag
+far G16-18 | mean excess noise,0.492,5.473,0.246,explained by scan geometry
+far G18-20 | log density,0.164,4.823,6.436,even excess remains
+far G18-20 | mean parallax,0.839,6.614,6.311,even excess remains
+far G18-20 | mean G,0.148,4.914,5.477,even excess remains
+far G18-20 | mean BP-RP,0.315,5.833,6.174,even excess remains
+far G18-20 | PM dispersion,0.214,4.911,6.151,even excess remains
+far G18-20 | PM kurtosis,0.029,-2.144,-2.159,no zig-zag
+far G18-20 | mean RUWE,0.286,2.495,1.74,no zig-zag
+far G18-20 | mean excess noise,0.508,6.296,4.3,even excess remains
+far G>20 | log density,0.181,4.65,6.269,even excess remains
+far G>20 | mean parallax,0.809,6.688,6.745,even excess remains
+far G>20 | mean G,0.889,6.723,6.102,even excess remains
+far G>20 | mean BP-RP,0.218,4.421,5.48,even excess remains
+far G>20 | PM dispersion,0.221,5.011,6.365,even excess remains
+far G>20 | PM kurtosis,0.011,-0.322,-0.248,no zig-zag
+far G>20 | mean RUWE,0.367,4.514,-0.219,explained by scan geometry
+far G>20 | mean excess noise,0.317,0.293,-2.189,no zig-zag
+far blue | log density,0.139,5.942,6.446,even excess remains
+far blue | mean parallax,0.431,6.361,6.228,even excess remains
+far blue | mean G,0.12,5.767,5.72,even excess remains
+far blue | mean BP-RP,0.178,5.413,6.513,even excess remains
+far blue | PM dispersion,0.105,2.845,3.906,no zig-zag
+far blue | PM kurtosis,0.008,-1.693,-1.789,no zig-zag
+far blue | mean RUWE,0.307,4.73,3.993,even excess remains
+far blue | mean excess noise,0.144,5.749,5.576,even excess remains
+far red | log density,0.183,5.032,6.568,even excess remains
+far red | mean parallax,0.624,6.366,6.5,even excess remains
+far red | mean G,0.444,5.776,6.285,even excess remains
+far red | mean BP-RP,0.201,3.753,2.911,explained by scan geometry
+far red | PM dispersion,0.205,5.544,6.736,even excess remains
+far red | PM kurtosis,0.032,-1.372,-1.307,no zig-zag
+far red | mean RUWE,0.357,4.756,4.407,even excess remains
+far red | mean excess noise,0.369,4.828,5.33,even excess remains
