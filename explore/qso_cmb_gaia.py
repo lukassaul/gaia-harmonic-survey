@@ -4,7 +4,10 @@ import os, sys, glob, json; sys.path.insert(0, os.getcwd())
 exec(open("explore/qso_cmb.py").read().split("c_obs, d_obs = spectrum(n)")[0])
 cmb_dir = (264.0, 48.3)
 def sep(a, b): return float(np.rad2deg(np.arccos(np.clip(lb2v(*a) @ lb2v(*b), -1, 1))))
-q = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("data/dr3/05_specqso_q*.csv.gz"))])
+fs = sorted(glob.glob("data/dr3/05_specqso_q*.csv.gz"))
+if fs: q = pd.concat([pd.read_csv(f) for f in fs])
+else:  # light version: 05b_qsocand_l4 -> ptier 5 = DSC quasar, 9 = DSC-joint quasar
+    q = pd.read_csv("data/dr3/05b_qsocand_l4.csv.gz"); q["ptier"] = np.where(q.lab_joint.astype(str).str.strip() == "quasar", 9, 5)
 ell = np.arange(LMAX + 1); rows = []; fig, ax = plt.subplots(figsize=(8, 4.6), dpi=110)
 for pmin in (5, 8, 9):
     for gmax in (19, 20, 21):
