@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic sky sandbox</title>
+<style>
+/* VOICE: a quiet observatory instrument — dark, precise, one warm accent for the ghosts.
+   IDEA: a planisphere plate: the whole sky in the same Galactic Mollweide frame as our Gaia maps.
+   PICTURE: the live all-sky map, large; home galaxy in pale starlight, copies in amber.
+   COLOUR/TYPE: deep night ground in both themes, starlight white, amber accent; system sans, tabular numbers.
+   LAYOUT: map first and widest, controls in a side column that drops below on narrow screens. */
+:root{color-scheme:dark;--bg:#07090f;--panel:#0f131d;--line:#222a3a;--ink:#e8ebf2;--dim:#98a2b6;--acc:#ffb547;--home:#cfe3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:1rem;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(20px,2.4vw,28px);margin:0;line-height:1.1;font-weight:650;text-wrap:balance}
+header p{margin:0;color:var(--dim);font-size:14px}
+.lang{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:var(--dim);padding:6px 14px;font:inherit;cursor:pointer;min-height:36px}
+.lang button.on{background:var(--acc);color:#111}
+</style>
+<header>
+  <div><h1 data-t="title"></h1><p data-t="sub"></p></div>
+  <div class="lang"><button id="lzh" class="on">中文</button><button id="len">EN</button></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:16px max(3vw,16px) 28px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.plate{background:#03050a;border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+#sky{width:100%;aspect-ratio:2/1;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--dim);font-size:13px;margin:8px 4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{color:var(--dim);font-size:12.5px}
+.note{color:var(--dim);font-size:13.5px;margin:12px 4px 0;max-width:70ch}
+</style>
+<div class="wrap">
+<section>
+  <div class="plate">
+    <canvas id="sky" width="1200" height="600" aria-label="All-sky map in Galactic Mollweide projection"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--home)"></i><span data-t="lgHome"></span></span>
+      <span><i style="background:var(--acc)"></i><span data-t="lgGhost"></span></span>
+      <span><i style="background:#5eead4"></i><span data-t="lgField"></span></span>
+      <span><i style="background:#7dd3fc;border-radius:0;height:2px;width:14px"></i><span data-t="lgCirc"></span></span>
+      <span data-t="lgAxes"></span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sCopies">–</b><span data-t="stCopies"></span></div>
+    <div class="stat"><b id="sStars">–</b><span data-t="stStars"></span></div>
+    <div class="stat"><b id="sGhost">–</b><span data-t="stGhost"></span></div>
+    <div class="stat"><b id="sNear">–</b><span data-t="stNear"></span></div>
+  </div>
+  <p class="note" data-t="note1"></p>
+  <p class="note" data-t="note2"></p>
+</section>
+
+<style>
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 6px;align-self:start}
+aside h2{font-size:15px;margin:14px 0 6px;color:var(--acc);font-weight:600}
+aside h2:first-child{margin-top:0}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--dim)}
+.ctl label output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+select,.btn{width:100%;background:#0a0d15;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px;min-height:42px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--dim);margin:8px 0;min-height:28px}
+.chk input{width:18px;height:18px;accent-color:var(--acc)}
+.btn{cursor:pointer}.btn:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{font-size:12px;color:var(--dim);margin-top:-6px}
+</style>
+<aside>
+  <h2 data-t="hPreset"></h2>
+  <select id="preset"></select>
+
+  <h2 data-t="hTopo"></h2>
+  <div class="ctl"><label><span data-t="cMode"></span></label>
+    <select id="mode"><option value="none"></option><option value="torus"></option><option value="chimney"></option><option value="slab"></option></select></div>
+  <div class="ctl"><label><span data-t="cL"></span><output id="oL"></output></label><input type="range" id="L" min="20" max="400" step="5" value="120"></div>
+  <div class="ctl"><label><span data-t="cAsp"></span><output id="oAsp"></output></label><input type="range" id="asp" min="0.5" max="3" step="0.05" value="1"></div>
+  <div class="ctl"><label><span data-t="cTwist"></span><output id="oTwist"></output></label><input type="range" id="twist" min="0" max="360" step="1" value="0" list="tw"></div>
+  <datalist id="tw"><option value="0"></option><option value="60"></option><option value="90"></option><option value="120"></option><option value="180"></option></datalist>
+  <p class="hint" data-t="twistHint"></p>
+  <div class="ctl"><label><span data-t="cAxOff"></span><output id="oAxoff"></output></label><input type="range" id="axoff" min="0" max="60" step="1" value="0"></div>
+  <div class="ctl"><label><span data-t="cRotA"></span><output id="oRotA"></output></label><input type="range" id="rotA" min="0" max="180" step="1" value="0"></div>
+  <div class="ctl"><label><span data-t="cRotB"></span><output id="oRotB"></output></label><input type="range" id="rotB" min="0" max="90" step="1" value="0"></div>
+
+  <h2 data-t="hObs"></h2>
+  <div class="ctl"><label><span data-t="cGlim"></span><output id="oGlim"></output></label><input type="range" id="glim" min="12" max="24" step="0.5" value="21"></div>
+  <div class="ctl"><label><span data-t="cTau"></span><output id="oTau"></output></label><input type="range" id="tau" min="0" max="5" step="0.05" value="0"></div>
+  <div class="ctl"><label><span data-t="cDmin"></span><output id="oDmin"></output></label><input type="range" id="dmin" min="0" max="300" step="5" value="0"></div>
+  <div class="ctl"><label><span data-t="cDmax"></span><output id="oDmax"></output></label><input type="range" id="dmax" min="10" max="600" step="10" value="400"></div>
+  <label class="chk"><input type="checkbox" id="dust" checked><span data-t="cDust"></span></label>
+  <label class="chk"><input type="checkbox" id="home" checked><span data-t="cHome"></span></label>
+  <label class="chk"><input type="checkbox" id="circ" checked><span data-t="cCirc"></span></label>
+
+  <h2 data-t="hTime"></h2>
+  <label class="chk"><input type="checkbox" id="rot"><span data-t="cRot"></span></label>
+  <div class="ctl"><label><span data-t="cExag"></span><output id="oExag"></output></label><input type="range" id="exag" min="0" max="3" step="0.1" value="0"></div>
+
+  <h2 data-t="hGal"></h2>
+  <div class="ctl"><label><span data-t="cN"></span><output id="oN"></output></label><input type="range" id="N" min="5000" max="60000" step="5000" value="25000"></div>
+  <div class="ctl"><label><span data-t="cF"></span><output id="oF"></output></label><input type="range" id="F" min="0" max="3000" step="100" value="0"></div>
+  <div class="row"><input id="seed" class="btn" inputmode="numeric" value="2026" aria-label="seed"><button class="btn" id="reroll" data-t="reroll"></button></div>
+  <p class="hint" style="margin-top:8px" data-t="sample"></p>
+</aside>
+</div>
+
+<script>
+{
+const T={
+ title:["周期空间天图沙盒","Periodic-sky sandbox"],
+ sub:["如果空间是周期的，我们会在 Gaia 天图上看到什么？","What would our Gaia sky maps show if space were periodic?"],
+ lgHome:["本银河系的恒星","stars of our own Galaxy"],lgGhost:["周期副本（“鬼像”）中的恒星","stars in periodic copies (ghosts)"],
+ lgCirc:["预期的配对圆（仅无扭转）","expected matched circles (untwisted)"],lgAxes:["银道坐标 Mollweide 投影，中心为银心，银经向左增大","Galactic Mollweide, centre = Galactic centre, longitude increases to the left"],
+ stCopies:["绘制的副本数","copies drawn"],stStars:["可见恒星数","stars visible"],stGhost:["鬼像占比","fraction in ghosts"],stNear:["最近副本距离","nearest copy"],
+ note1:["每个“副本”都是同一个银河系，被平移（并可能旋转）到晶格的另一个格点上。光线沿直线传播，所以副本出现在天空的其他方向、更远的距离处：较暗、并因星等极限而只剩最亮的恒星。","Each copy is the same Galaxy, translated (and possibly rotated) to another lattice cell. Light travels in straight lines, so copies appear in other directions and at larger distances: fainter, and thinned by the magnitude limit to their brightest stars."],
+ note2:["配对圆：若选取的距离壳层半径大于 L/2，壳层会与其周期副本相交，在天空上形成成对出现、图案相同的圆。这是宇宙拓扑学的经典检验方法。","Matched circles: once the chosen distance shell is wider than L/2, it intersects its own periodic copies, producing pairs of circles on the sky carrying identical patterns, the classic test of cosmic topology."],
+ hPreset:["预设","Presets"],hTopo:["空间拓扑","Topology"],hObs:["观测效应","Observation"],hTime:["回溯时间","Lookback time"],hGal:["银河系模型","Galaxy model"],
+ cMode:["周期方向","Periodic directions"],cL:["晶胞尺寸 L","Cell size L"],cAsp:["第三轴长度比 L₃/L","Third-axis ratio L₃/L"],
+ cTwist:["每格扭转角（绕第三轴）","Twist per cell (about axis 3)"],twistHint:["紧致流形只允许 0°、60°、90°、120°、180°（60°/120° 需六方晶格）；其他角度仅供探索。","Only 0°, 60°, 90°, 120°, 180° give compact manifolds (60°/120° need a hexagonal lattice); other angles are for exploration."],
+ cAxOff:["扭转轴偏离银心","Twist axis offset from Galactic centre"],cRotA:["晶格方位角","Lattice azimuth"],cRotB:["晶格倾角","Lattice tilt"],
+ cGlim:["星等极限 G","Magnitude limit G"],cTau:["额外光衰减","Extra light loss"],cDmin:["距离壳层：最小","Distance shell: min"],cDmax:["距离壳层：最大","Distance shell: max"],
+ cDust:["本银河系尘埃消光","Dust extinction in our Galaxy"],cHome:["显示本银河系","Show our own Galaxy"],cCirc:["显示预期配对圆","Show expected matched circles"],
+ cRot:["按回溯时间旋转副本（较差自转）","Rotate copies by lookback time (differential rotation)"],cExag:["时间放大（10 的幂）","Time exaggeration (power of 10)"],
+ cN:["模拟恒星数","Simulated stars"],cF:["晶胞内弥散亮源数（如矮星系、星团）","Bright field sources per cell (dwarfs, clusters)"],
+ lgField:["晶胞内弥散亮源（显示配对圆图案）","field sources filling each cell (reveal matched-circle patterns)"],reroll:["随机","Reroll"],
+ sample:["示意模型：指数盘、厚盘、棒状核球、晕和麦哲伦云，粗略光度函数。不是 Gaia 数据。","Illustrative model: thin and thick discs, barred bulge, halo and Magellanic Clouds with a rough luminosity function. Not Gaia data."],
+ mode:[["无（无限空间）","None (infinite space)"],["三维环面 E1 及扭转族","3-torus E1 & twisted family"],["烟囱空间（两个方向）","Chimney (two directions)"],["板空间（一个方向）","Slab (one direction)"]],
+ presets:[["无拓扑","No topology"],["三维环面 L=120 kpc","3-torus, L = 120 kpc"],["小晶胞 L=40 kpc","Small cell, L = 40 kpc"],["半扭转 E2","Half-turn space E2"],["四分之一扭转 E3","Quarter-turn space E3"],["板空间 L=80 kpc","Slab, L = 80 kpc"],["远壳层中的配对圆","Matched circles in a far shell"]]
+};
+let lang="zh";
+const $=id=>document.getElementById(id);
+function applyLang(l){lang=l;const k=l==="zh"?0:1;document.documentElement.lang=l==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=T[e.dataset.t][k]});
+ [...$("mode").options].forEach((o,i)=>o.textContent=T.mode[i][k]);
+ const p=$("preset"),v=p.value;p.innerHTML=T.presets.map((x,i)=>`<option value="${i}">${x[k]}</option>`).join("");p.value=v||"1";
+ $("lzh").className=l==="zh"?"on":"";$("len").className=l==="en"?"on":"";try{localStorage.setItem("psky-lang",l)}catch(e){}}
+$("lzh").onclick=()=>applyLang("zh");$("len").onclick=()=>applyLang("en");
+
+// ---------- galaxy model (galactocentric kpc; Sun at x=-8.2; l=90 toward +y)
+const SUN=[-8.2,0,0.02];
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function lbd2xyz(l,b,d){l*=Math.PI/180;b*=Math.PI/180;return[SUN[0]+d*Math.cos(b)*Math.cos(l),SUN[1]+d*Math.cos(b)*Math.sin(l),SUN[2]+d*Math.sin(b)]}
+let STAR=null;
+function makeGalaxy(N,seed){const r=rng(seed),gs=()=>{let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)},
+ lap=s=>(r()<.5?-1:1)*-s*Math.log(1-r()),LMC=lbd2xyz(280.5,-32.9,50),SMC=lbd2xyz(302.8,-44.3,62);
+ const P=new Float32Array(N*3),M=new Float32Array(N),R=new Float32Array(N);const bar=27*Math.PI/180;
+ for(let i=0;i<N;i++){const c=r();let x,y,z;
+  if(c<.62||c>=.98&&false){const RR=-2.6*Math.log(r()*r()+1e-12),f=2*Math.PI*r();x=RR*Math.cos(f);y=RR*Math.sin(f);z=lap(.3)}
+  else if(c<.74){const RR=-2.0*Math.log(r()*r()+1e-12),f=2*Math.PI*r();x=RR*Math.cos(f);y=RR*Math.sin(f);z=lap(.9)}
+  else if(c<.92){const a=gs()*1.0,b2=gs()*.45;x=a*Math.cos(bar)-b2*Math.sin(bar);y=a*Math.sin(bar)+b2*Math.cos(bar);z=gs()*.4}
+  else if(c<.94){const lo=Math.pow(1,-.5),hi=Math.pow(60,-.5),rr=Math.pow(lo-r()*(lo-hi),-2),ct=2*r()-1,f=2*Math.PI*r(),st=Math.sqrt(1-ct*ct);x=rr*st*Math.cos(f);y=rr*st*Math.sin(f);z=rr*ct}
+  else if(c<.98){x=LMC[0]+gs()*1.5;y=LMC[1]+gs()*1.5;z=LMC[2]+gs()*.6}
+  else{x=SMC[0]+gs()*.8;y=SMC[1]+gs()*.8;z=SMC[2]+gs()*.8}
+  P[3*i]=x;P[3*i+1]=y;P[3*i+2]=z;
+  const k=.15*Math.LN10,a=Math.exp(-4*k),b=Math.exp(13*k);M[i]=Math.log(a+r()*(b-a))/k;R[i]=Math.hypot(x,y)}
+ const idx=[...Array(N).keys()].sort((a,b)=>M[a]-M[b]);           // brightest first: lets far copies stop early
+ const P2=new Float32Array(N*3),M2=new Float32Array(N),R2=new Float32Array(N);
+ idx.forEach((j,i)=>{P2[3*i]=P[3*j];P2[3*i+1]=P[3*j+1];P2[3*i+2]=P[3*j+2];M2[i]=M[j];R2[i]=R[j]});
+ const NF=3000,FU=new Float32Array(NF*3);for(let i=0;i<NF*3;i++)FU[i]=r()-.5;
+ STAR={P:P2,M:M2,R:R2,N,FU}}
+
+// ---------- projection
+const cv=$("sky"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+const THL=new Float32Array(2001);for(let i=0;i<=2000;i++){const b=(i/1000-1)*Math.PI/2;let t=b;for(let k=0;k<30;k++)t-=(2*t+Math.sin(2*t)-Math.PI*Math.sin(b))/(2+2*Math.cos(2*t)+1e-12);THL[i]=t}
+function proj(l,b){if(l>Math.PI)l-=2*Math.PI;const t=THL[Math.round((b/(Math.PI/2)+1)*1000)];
+ return[W/2-(W/2)*(l/Math.PI)*Math.cos(t),H/2-(H/2)*Math.sin(t)]}
+function rotM(a,b){const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);return[[ca,-sa*cb,sa*sb],[sa,ca*cb,-ca*sb],[0,sb,cb]]}
+const mv=(m,v)=>[m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]];
+function axisRot(u,th){const c=Math.cos(th),s=Math.sin(th),C=1-c,[x,y,z]=u;return[[c+x*x*C,x*y*C-z*s,x*z*C+y*s],[y*x*C+z*s,c+y*y*C,y*z*C-x*s],[z*x*C-y*s,z*y*C+x*s,c+z*z*C]]}
+
+// ---------- render
+const cntH=new Float32Array(W*H),cntG=new Float32Array(W*H),cntF=new Float32Array(W*H);
+function render(){
+ const v=id=>+$(id).value,mode=$("mode").value,L=v("L"),asp=v("asp"),tw=v("twist")*Math.PI/180,off=v("axoff"),
+  Rl=rotM(v("rotA")*Math.PI/180,v("rotB")*Math.PI/180),glim=v("glim"),tau=v("tau")/100,dmin=v("dmin"),dmax=Math.max(v("dmax"),dmin+5),
+  dust=$("dust").checked,home=$("home").checked,rot=$("rot").checked,ex=Math.pow(10,v("exag"));
+ const a1=mv(Rl,[L,0,0]),a2=mv(Rl,[0,L,0]),a3=mv(Rl,[0,0,L*asp]),u3=mv(Rl,[0,0,1]),ax0=mv(Rl,[off,0,0]);
+ cntH.fill(0);cntG.fill(0);cntF.fill(0);const NF=+$("F").value,MF=-7;
+ const CIRC=[];if($("circ").checked&&mode!=="none"&&!tw){const rs=(dmin+dmax)/2,vecs=[];if(mode!=="slab")vecs.push(a1,a2);if(mode!=="chimney")vecs.push(a3);
+  for(const a of vecs)for(const sg of[1,-1]){const n=Math.hypot(...a);if(n/2<rs)CIRC.push({c:a.map(z=>sg*z/n),ca:n/2/rs})}}
+ const onCirc=(ux,uy,uz)=>{for(const C of CIRC){if(Math.abs(Math.acos(Math.max(-1,Math.min(1,ux*C.c[0]+uy*C.c[1]+uz*C.c[2])))-Math.acos(C.ca))<0.03)return true}return false};
+ const n1=mode==="torus"||mode==="chimney"?Math.ceil((dmax+70)/L):0,n2=n1,n3=mode==="torus"||mode==="slab"?Math.ceil((dmax+70)/(L*asp)):0;
+ const {P,M,R,N}=STAR;let copies=0,stars=0,ghosts=0,near=Infinity;
+ for(let i=-n1;i<=n1;i++)for(let j=-n2;j<=n2;j++)for(let k=-n3;k<=n3;k++){
+  const isHome=!i&&!j&&!k;if(isHome&&!home)continue;
+  const tr=[i*a1[0]+j*a2[0]+k*a3[0],i*a1[1]+j*a2[1]+k*a3[1],i*a1[2]+j*a2[2]+k*a3[2]];
+  const Rt=k&&tw?axisRot(u3,k*tw):null;
+  const cG=Rt?mv(Rt,[-ax0[0],-ax0[1],-ax0[2]]):[-ax0[0],-ax0[1],-ax0[2]];      // image of the Galactic centre
+  const C=[cG[0]+ax0[0]+tr[0]-SUN[0],cG[1]+ax0[1]+tr[1]-SUN[1],cG[2]+ax0[2]+tr[2]-SUN[2]],Dc=Math.hypot(...C);
+  if(!isHome)near=Math.min(near,Dc);
+  if(Dc-Math.max(70,NF?0.9*Math.hypot(L,L,L*asp):0)>dmax)continue;
+  const Mcut=glim-5*Math.log10(Math.max(Dc-70,.01)*100);copies+=!isHome;
+  const tyr=Dc*3262*ex;
+  for(let s=0;s<N;s++){if(!isHome&&M[s]>Mcut)break;
+   let x=P[3*s],y=P[3*s+1],z=P[3*s+2];
+   if(rot&&!isHome){const om=230/Math.max(R[s],.5)*1.0227e-9*tyr,c=Math.cos(om),sn=Math.sin(om),xx=x*c-y*sn;y=x*sn+y*c;x=xx}
+   if(Rt){const q=mv(Rt,[x-ax0[0],y-ax0[1],z-ax0[2]]);x=q[0]+ax0[0];y=q[1]+ax0[1];z=q[2]+ax0[2]}
+   const dx=x+tr[0]-SUN[0],dy=y+tr[1]-SUN[1],dz=z+tr[2]-SUN[2],d=Math.hypot(dx,dy,dz);
+   if(d<dmin||d>dmax||d<.005)continue;
+   const sb=dz/d;let G=M[s]+5*Math.log10(d*100)+1.086*tau*d;
+   if(dust){const as=Math.max(Math.abs(sb),.02);G+=.7*.1/as*(1-Math.exp(-d*as/.1))}
+   if(G>glim)continue;
+   let l=Math.atan2(dy,dx);if(l<0)l+=2*Math.PI;const p=proj(l,Math.asin(sb)),px=p[0]|0,py=p[1]|0;
+   if(px<0||py<0||px>=W||py>=H)continue;
+   (isHome?cntH:cntG)[py*W+px]++;stars++;if(!isHome)ghosts++}
+  for(let f=0;f<NF;f++){const u=STAR.FU[3*f],w2=STAR.FU[3*f+1],w3=STAR.FU[3*f+2];
+   let x=u*a1[0]+w2*a2[0]+w3*a3[0],y=u*a1[1]+w2*a2[1]+w3*a3[1],z=u*a1[2]+w2*a2[2]+w3*a3[2];
+   if(Rt){const q=mv(Rt,[x-ax0[0],y-ax0[1],z-ax0[2]]);x=q[0]+ax0[0];y=q[1]+ax0[1];z=q[2]+ax0[2]}
+   const dx=x+tr[0]-SUN[0],dy=y+tr[1]-SUN[1],dz=z+tr[2]-SUN[2],d=Math.hypot(dx,dy,dz);
+   if(d<dmin||d>dmax||d<.5)continue;const sb=dz/d;
+   if(MF+5*Math.log10(d*100)+1.086*tau*d>glim)continue;
+   let l=Math.atan2(dy,dx);if(l<0)l+=2*Math.PI;const p=proj(l,Math.asin(sb)),px=p[0]|0,py=p[1]|0;
+   const wgt=CIRC.length?(onCirc(dx/d,dy/d,dz/d)?1:0.18):1;
+   if(px>=0&&py>=0&&px<W&&py<H){for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const qx=px+ox,qy=py+oy;if(qx>=0&&qy>=0&&qx<W&&qy<H)cntF[qy*W+qx]=Math.max(cntF[qy*W+qx],wgt)}}}}
+ // compose
+ const img=ctx.createImageData(W,H),D=img.data;let mh=1,mg=1;for(let q=0;q<W*H;q++){if(cntH[q]>mh)mh=cntH[q];if(cntG[q]>mg)mg=cntG[q]}
+ const lh=Math.log(1+mh*.25),lg=Math.log(1+Math.max(mg*.25,4));
+ for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){const q=yy*W+xx,X=(xx-W/2)/(W/2),Y=(yy-H/2)/(H/2),o=4*q;
+  if(X*X+Y*Y>1){D[o+3]=0;continue}
+  const h=Math.min(1,Math.log(1+cntH[q])/lh),g=Math.min(1,Math.log(1+cntG[q])/lg),f=Math.min(1,cntF[q]);
+  D[o]=Math.min(255,10+207*h+245*g+84*f);D[o+1]=Math.min(255,12+215*h+165*g+222*f);D[o+2]=Math.min(255,22+233*h+60*g+190*f);D[o+3]=255}
+ ctx.putImageData(img,0,0);
+ // graticule
+ ctx.strokeStyle="rgba(150,170,210,.18)";ctx.lineWidth=1;ctx.beginPath();
+ for(let b=-60;b<=60;b+=30){for(let l=-180;l<=180;l+=2){const p=proj((l+360)%360*Math.PI/180||1e-6,b*Math.PI/180);l===-180?ctx.moveTo(...p):ctx.lineTo(...p)}}
+ for(let l=-180;l<=180;l+=60){for(let b=-90;b<=90;b+=2){const ll=l===180?179.99:l,p=proj(((ll+360)%360)*Math.PI/180,b*Math.PI/180);b===-90?ctx.moveTo(...p):ctx.lineTo(...p)}}
+ ctx.stroke();ctx.beginPath();ctx.ellipse(W/2,H/2,W/2-1,H/2-1,0,0,2*Math.PI);ctx.stroke();
+ // matched circles (untwisted, nearest lattice vectors) for the shell mid-radius
+ if($("circ").checked&&mode!=="none"&&!tw){const rs=(dmin+dmax)/2,vecs=[];
+  if(mode!=="slab")vecs.push(a1,a2);if(mode!=="chimney")vecs.push(a3);
+  ctx.strokeStyle="rgba(125,211,252,.55)";ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
+  for(const a of vecs)for(const sgn of[1,-1]){const n=Math.hypot(...a);if(n/2>=rs)continue;const al=Math.acos(n/2/rs),c=a.map(z=>sgn*z/n);
+   const e1=Math.abs(c[2])<.9?[0,0,1]:[1,0,0],p1=[c[1]*e1[2]-c[2]*e1[1],c[2]*e1[0]-c[0]*e1[2],c[0]*e1[1]-c[1]*e1[0]],m1=Math.hypot(...p1),u=p1.map(z=>z/m1),w=[c[1]*u[2]-c[2]*u[1],c[2]*u[0]-c[0]*u[2],c[0]*u[1]-c[1]*u[0]];
+   let last=null;for(let t=0;t<=200;t++){const ph=2*Math.PI*t/200,dir=[0,1,2].map(q=>Math.cos(al)*c[q]+Math.sin(al)*(Math.cos(ph)*u[q]+Math.sin(ph)*w[q]));
+    let l=Math.atan2(dir[1],dir[0]);if(l<0)l+=2*Math.PI;const p=proj(l,Math.asin(Math.max(-1,Math.min(1,dir[2]))));
+    if(!last||Math.abs(p[0]-last[0])>W/3){ctx.stroke();ctx.beginPath();ctx.moveTo(...p)}else ctx.lineTo(...p);last=p}ctx.stroke()}
+  ctx.setLineDash([])}
+ $("sCopies").textContent=copies.toLocaleString();$("sStars").textContent=stars.toLocaleString();
+ $("sGhost").textContent=stars?(100*ghosts/stars).toFixed(1)+"%":"–";$("sNear").textContent=isFinite(near)?near.toFixed(0)+" kpc":"–";
+}
+
+// ---------- wiring
+const outs={L:x=>x+" kpc",asp:x=>(+x).toFixed(2),twist:x=>x+"°",axoff:x=>x+" kpc",rotA:x=>x+"°",rotB:x=>x+"°",glim:x=>(+x).toFixed(1),
+ tau:x=>(+x).toFixed(2)+" mag/100 kpc",dmin:x=>x+" kpc",dmax:x=>x+" kpc",F:x=>x,exag:x=>"×10^"+(+x).toFixed(1),N:x=>(+x).toLocaleString()};
+let pend=false;function sched(){for(const k in outs)$("o"+k[0].toUpperCase()+k.slice(1)).textContent=outs[k]($(k).value);
+ if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;render()})}}
+const PRE=[{mode:"none"},{mode:"torus",L:120,twist:0},{mode:"torus",L:40,twist:0,dmax:300},{mode:"torus",L:120,twist:180},{mode:"torus",L:120,twist:90},
+ {mode:"slab",L:80,twist:0},{mode:"torus",L:120,twist:0,dmin:185,dmax:195,home:false,F:3000}];
+function preset(i){const base={mode:"torus",L:120,asp:1,twist:0,axoff:0,rotA:0,rotB:0,glim:21,tau:0,dmin:0,dmax:400,home:true,F:0};
+ const p=Object.assign(base,PRE[i]);for(const k in p){const e=$(k);if(e.type==="checkbox")e.checked=p[k];else e.value=p[k]}sched()}
+$("preset").onchange=e=>preset(+e.target.value);
+document.querySelectorAll("aside input,aside select").forEach(e=>{if(e.id!=="seed"&&e.id!=="N")e.addEventListener("input",sched)});
+function regen(){makeGalaxy(+$("N").value,(+$("seed").value)|0);sched()}
+$("N").addEventListener("change",regen);$("N").addEventListener("input",()=>$("oN").textContent=outs.N($("N").value));
+$("seed").addEventListener("change",regen);$("reroll").onclick=()=>{$("seed").value=Math.floor(Math.random()*1e6);regen()};
+let saved=null;try{saved=localStorage.getItem("psky-lang")}catch(e){}
+applyLang(saved||"zh");makeGalaxy(25000,2026);preset(1);
+}
+</script>
+</body>
+</html>
