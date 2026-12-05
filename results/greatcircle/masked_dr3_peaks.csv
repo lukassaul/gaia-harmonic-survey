@@ -1,0 +1,49 @@
+map,z,pole_l,pole_b,ecl_lat
+star density (counts),8.6,309.8,80.4,21.7
+star density (counts),8.4,9.0,69.6,28.7
+star density (counts),8.1,183.7,78.9,29.7
+star density (counts),7.9,318.1,71.9,15.7
+star density (counts),7.5,1.1,78.6,28.1
+star density (counts),6.2,212.5,72.8,21.2
+star density (counts),6.1,227.8,72.2,17.3
+star density (counts),6.1,235.1,80.7,22.7
+mean G,6.8,267.4,24.6,-34.9
+mean G,6.5,173.0,12.4,17.7
+mean G,6.4,159.3,25.0,34.6
+mean G,6.0,319.0,2.4,-38.1
+mean G,5.7,155.6,16.9,34.7
+mean G,5.5,337.7,43.4,2.2
+mean G,5.4,302.7,7.8,-44.7
+mean G,5.0,310.9,15.6,-33.7
+mean BP-RP,8.4,202.1,89.2,29.6
+mean BP-RP,7.4,53.2,87.5,31.6
+mean BP-RP,7.2,71.1,84.1,35.1
+mean BP-RP,7.0,90.9,85.8,34.0
+mean BP-RP,6.5,191.0,70.2,26.3
+mean BP-RP,6.4,352.4,74.2,24.9
+mean BP-RP,6.3,251.8,68.4,9.9
+mean BP-RP,6.0,333.5,87.9,28.6
+scanning law (obs per source),8.0,302.5,8.5,-44.1
+scanning law (obs per source),6.9,267.4,24.6,-34.9
+scanning law (obs per source),6.6,260.4,13.5,-44.0
+scanning law (obs per source),6.6,270.6,15.4,-44.5
+scanning law (obs per source),6.6,258.6,12.7,-44.1
+scanning law (obs per source),6.5,25.6,61.1,35.0
+scanning law (obs per source),6.3,158.5,25.3,35.4
+scanning law (obs per source),6.3,173.1,49.5,30.5
+mean RUWE,5.2,32.3,37.6,37.2
+mean RUWE,5.0,19.2,22.6,21.6
+mean RUWE,4.2,267.1,47.9,-11.9
+mean RUWE,4.2,267.8,18.0,-41.5
+mean RUWE,4.1,265.6,36.9,-22.5
+mean RUWE,4.1,279.3,13.4,-46.7
+mean RUWE,4.1,148.6,12.7,38.9
+mean RUWE,4.0,172.1,1.6,13.1
+mean excess noise,5.6,304.5,22.6,-31.0
+mean excess noise,5.5,272.5,16.7,-43.3
+mean excess noise,5.4,207.2,1.9,-16.9
+mean excess noise,5.3,299.6,86.8,26.9
+mean excess noise,4.9,153.9,8.1,32.1
+mean excess noise,4.8,283.6,89.5,29.3
+mean excess noise,4.8,142.4,4.1,39.6
+mean excess noise,4.6,257.2,21.9,-35.1
