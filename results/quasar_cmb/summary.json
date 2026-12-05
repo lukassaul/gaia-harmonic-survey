@@ -1,0 +1,38 @@
+{
+ "n_quasars_in_mask": 1139932,
+ "fsky": 0.489,
+ "nbar_per_pixel": 758.9,
+ "dipole": {
+  "amplitude": 0.1447,
+  "direction_lb": [
+   131.8,
+   40.6
+  ],
+  "amplitude_with_ecliptic_template": 0.1453,
+  "direction_with_template": [
+   131.2,
+   40.4
+  ],
+  "poisson_noise_amplitude_95pct": 0.0052,
+  "expected_kinematic": 0.0046,
+  "angle_to_cmb_dipole_deg": 81.6,
+  "angle_to_cmb_with_template": 82.0
+ },
+ "quadrupole_octupole_angle_deg": 20.0,
+ "q_o_angle_random_fraction_smaller": 0.0,
+ "parity_ratio_even_over_odd": 3.8,
+ "parity_ratio_sims_mean_sd": [
+  4.75,
+  38.33
+ ],
+ "lowl_power_vs_poisson_z": {
+  "1": 4159.8,
+  "2": 4560.8,
+  "3": 1750.7,
+  "4": 3225.3,
+  "5": 205.5,
+  "6": 1448.7,
+  "7": 250.3,
+  "8": 615.9
+ }
+}
