@@ -51,3 +51,49 @@ class CircleTransform:
     def transform(self, F, alpha_deg=90.0, sigma_deg=1.5):
         """F = per_l_maps(...). Returns h(n) for one radius and width."""
         return self.kernel(alpha_deg, sigma_deg) @ F
+
+
+# ---------------------------------------------------------------- fast synthesis, peaks, Steinhardt order parameters
+def _synth(self, a):
+    """Map from alm (real field): f(p) = sum_lm a_lm Y_lm(p)."""
+    w = np.ones(self.lmax + 1); w[1:] = 2.0
+    G = np.einsum("lm,lmr->mr", a * w[None, :], self.lam)          # [m, ring]
+    return np.real(np.sum(G[:, self.ring].T * np.conj(self.E), axis=1))
+CircleTransform.synth = _synth
+
+def _pole_map(self, a, alpha_deg=90.0, sigma_deg=1.5):
+    return self.synth(self.kernel(alpha_deg, sigma_deg)[:, None] * a)
+CircleTransform.pole_map = _pole_map
+
+def _phase_randomize(self, a, rng):
+    b = a.copy()
+    ph = np.exp(2j * np.pi * rng.random(a.shape)); b[:, 1:] = np.abs(a[:, 1:]) * ph[:, 1:]
+    b[:, 0] = np.abs(a[:, 0]) * rng.choice([-1, 1], size=a.shape[0])
+    return b
+CircleTransform.phase_randomize = _phase_randomize
+
+def _neighbours(self, k=9):
+    if not hasattr(self, "_nb"):
+        from scipy.spatial import cKDTree
+        from .core import ang2vec
+        V = ang2vec(self.th, self.ph); self._V = V
+        _, self._nb = cKDTree(V).query(V, k=k)
+    return self._nb
+CircleTransform.neighbours = _neighbours
+
+def _peaks(self, h, npk=24):
+    """Directions (unit vectors) of the npk highest local maxima of a pole map."""
+    nb = self.neighbours(); ismax = np.all(h[:, None] >= h[nb], axis=1)
+    idx = np.where(ismax)[0]; idx = idx[np.argsort(-h[idx])][:npk]
+    return self._V[idx], h[idx]
+CircleTransform.peaks = _peaks
+
+def steinhardt(dirs, ells=(2, 4, 6, 8, 10, 12)):
+    """Bond-orientational order parameters Q_l of a set of directions (rotation invariant)."""
+    from .core import vec2ang
+    th, ph = vec2ang(dirs)
+    out = {}
+    for l in ells:
+        q = np.array([np.mean(sph_harm_y(l, m, th, ph)) for m in range(-l, l + 1)])
+        out[l] = float(np.sqrt(4 * np.pi / (2 * l + 1) * np.sum(np.abs(q)**2)))
+    return out
