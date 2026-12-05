@@ -1,0 +1,7 @@
+map,calibrated_top20_sig,max_z,frac_hot_in_spin_zone,hot_pixels
+star density (counts),10.3,16.3,0.97,296
+mean G,5.7,6.2,0.97,328
+mean BP-RP,18.0,13.5,0.91,342
+scanning law (obs per source),10.0,7.4,0.97,458
+mean RUWE,5.7,6.3,0.75,338
+mean excess noise,7.0,5.8,0.94,434
