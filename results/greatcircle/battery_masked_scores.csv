@@ -1,0 +1,349 @@
+map,version,quantity,sig,max_z,spin_zone_frac,n_hot
+all | log density,raw,log density,3.816,5.772,1.0,142
+all | mean G,raw,mean G,4.552,4.995,0.934,152
+all | mean BP-RP,raw,mean BP-RP,9.04,6.758,0.789,190
+all | scanning law (obs/src),raw,scanning law (obs/src),8.5,6.127,0.941,238
+all | mean RUWE,raw,mean RUWE,1.555,5.837,0.943,70
+all | mean excess noise,raw,mean excess noise,5.902,5.66,0.986,142
+near all | log density,raw,log density,1.669,5.168,0.956,136
+near all | mean parallax,raw,mean parallax,3.154,5.602,1.0,102
+near all | mean G,raw,mean G,4.7,6.396,0.962,160
+near all | mean BP-RP,raw,mean BP-RP,9.969,6.42,0.796,196
+near all | PM dispersion,raw,PM dispersion,10.129,6.84,0.814,172
+near all | PM kurtosis,raw,PM kurtosis,11.651,6.38,0.829,234
+near all | mean RUWE,raw,mean RUWE,7.314,5.824,0.77,148
+near all | mean excess noise,raw,mean excess noise,8.75,5.938,0.899,218
+near G<16 | log density,raw,log density,-0.83,4.754,1.0,64
+near G<16 | mean parallax,raw,mean parallax,4.545,6.327,0.768,112
+near G<16 | mean G,raw,mean G,6.403,6.463,0.865,148
+near G<16 | mean BP-RP,raw,mean BP-RP,8.267,7.593,0.689,238
+near G<16 | PM dispersion,raw,PM dispersion,8.274,5.953,0.705,190
+near G<16 | PM kurtosis,raw,PM kurtosis,7.945,5.32,0.723,202
+near G<16 | mean RUWE,raw,mean RUWE,7.54,5.275,0.792,144
+near G<16 | mean excess noise,raw,mean excess noise,5.116,6.113,0.667,156
+near G16-18 | log density,raw,log density,-0.367,4.474,0.968,62
+near G16-18 | mean parallax,raw,mean parallax,1.356,4.545,0.969,64
+near G16-18 | mean G,raw,mean G,7.014,5.947,0.833,168
+near G16-18 | mean BP-RP,raw,mean BP-RP,6.804,5.961,0.646,158
+near G16-18 | PM dispersion,raw,PM dispersion,5.821,5.6,0.823,124
+near G16-18 | PM kurtosis,raw,PM kurtosis,6.716,5.321,0.741,232
+near G16-18 | mean RUWE,raw,mean RUWE,7.425,6.503,0.779,154
+near G16-18 | mean excess noise,raw,mean excess noise,8.251,6.326,0.82,122
+near G18-20 | log density,raw,log density,-0.643,5.173,0.889,90
+near G18-20 | mean parallax,raw,mean parallax,4.81,5.356,0.939,98
+near G18-20 | mean G,raw,mean G,7.846,6.569,0.953,170
+near G18-20 | mean BP-RP,raw,mean BP-RP,11.488,7.046,0.826,184
+near G18-20 | PM dispersion,raw,PM dispersion,4.038,6.307,0.892,130
+near G18-20 | PM kurtosis,raw,PM kurtosis,10.664,7.253,0.809,178
+near G18-20 | mean RUWE,raw,mean RUWE,7.053,5.526,0.768,164
+near G18-20 | mean excess noise,raw,mean excess noise,8.847,6.639,0.849,186
+near G>20 | log density,raw,log density,1.275,5.218,0.939,132
+near G>20 | mean parallax,raw,mean parallax,5.165,7.745,0.978,90
+near G>20 | mean G,raw,mean G,4.032,5.183,0.985,132
+near G>20 | mean BP-RP,raw,mean BP-RP,7.986,6.072,0.841,164
+near G>20 | PM dispersion,raw,PM dispersion,6.151,5.965,0.927,110
+near G>20 | PM kurtosis,raw,PM kurtosis,12.93,6.955,0.767,292
+near G>20 | mean RUWE,raw,mean RUWE,7.569,6.015,0.845,142
+near G>20 | mean excess noise,raw,mean excess noise,15.595,7.658,0.917,120
+near blue | log density,raw,log density,6.434,6.1,0.812,138
+near blue | mean parallax,raw,mean parallax,9.994,6.055,0.558,208
+near blue | mean G,raw,mean G,10.587,7.442,0.816,174
+near blue | mean BP-RP,raw,mean BP-RP,3.562,4.913,0.545,110
+near blue | PM dispersion,raw,PM dispersion,7.468,5.877,0.706,218
+near blue | PM kurtosis,raw,PM kurtosis,16.133,8.218,0.852,244
+near blue | mean RUWE,raw,mean RUWE,4.977,6.482,0.892,186
+near blue | mean excess noise,raw,mean excess noise,11.588,7.848,0.863,248
+near red | log density,raw,log density,-0.109,4.378,1.0,86
+near red | mean parallax,raw,mean parallax,1.658,5.474,0.976,82
+near red | mean G,raw,mean G,5.414,5.411,0.94,166
+near red | mean BP-RP,raw,mean BP-RP,7.078,7.026,0.898,176
+near red | PM dispersion,raw,PM dispersion,8.883,5.744,0.81,200
+near red | PM kurtosis,raw,PM kurtosis,10.029,6.526,0.787,244
+near red | mean RUWE,raw,mean RUWE,5.326,5.832,0.787,150
+near red | mean excess noise,raw,mean excess noise,5.523,6.015,0.873,204
+mid all | log density,raw,log density,2.311,4.928,0.939,132
+mid all | mean parallax,raw,mean parallax,15.317,7.92,0.991,214
+mid all | mean G,raw,mean G,1.766,4.314,0.933,90
+mid all | mean BP-RP,raw,mean BP-RP,7.466,5.803,0.81,232
+mid all | PM dispersion,raw,PM dispersion,1.243,5.901,1.0,84
+mid all | PM kurtosis,raw,PM kurtosis,11.051,9.043,0.752,242
+mid all | mean RUWE,raw,mean RUWE,7.487,6.229,0.819,144
+mid all | mean excess noise,raw,mean excess noise,5.115,7.535,0.887,106
+mid G<16 | log density,raw,log density,-0.008,4.615,1.0,70
+mid G<16 | mean parallax,raw,mean parallax,12.323,8.237,0.972,212
+mid G<16 | mean G,raw,mean G,5.633,6.272,0.697,178
+mid G<16 | mean BP-RP,raw,mean BP-RP,14.163,7.166,0.896,212
+mid G<16 | PM dispersion,raw,PM dispersion,2.853,6.161,0.95,80
+mid G<16 | PM kurtosis,raw,PM kurtosis,8.532,6.814,0.726,212
+mid G<16 | mean RUWE,raw,mean RUWE,3.74,4.887,0.493,134
+mid G<16 | mean excess noise,raw,mean excess noise,9.499,7.207,0.829,152
+mid G16-18 | log density,raw,log density,1.288,5.317,0.949,118
+mid G16-18 | mean parallax,raw,mean parallax,13.422,8.804,0.99,210
+mid G16-18 | mean G,raw,mean G,20.039,8.74,0.802,202
+mid G16-18 | mean BP-RP,raw,mean BP-RP,12.104,8.34,0.817,240
+mid G16-18 | PM dispersion,raw,PM dispersion,3.358,5.8,1.0,76
+mid G16-18 | PM kurtosis,raw,PM kurtosis,13.559,7.705,0.699,266
+mid G16-18 | mean RUWE,raw,mean RUWE,4.158,5.358,0.826,138
+mid G16-18 | mean excess noise,raw,mean excess noise,7.822,7.067,0.893,168
+mid G18-20 | log density,raw,log density,2.527,5.66,1.0,132
+mid G18-20 | mean parallax,raw,mean parallax,14.598,8.939,0.981,214
+mid G18-20 | mean G,raw,mean G,3.484,4.86,0.646,96
+mid G18-20 | mean BP-RP,raw,mean BP-RP,9.54,6.343,0.793,184
+mid G18-20 | PM dispersion,raw,PM dispersion,3.725,6.814,1.0,120
+mid G18-20 | PM kurtosis,raw,PM kurtosis,17.049,9.182,0.81,274
+mid G18-20 | mean RUWE,raw,mean RUWE,5.959,6.164,0.768,138
+mid G18-20 | mean excess noise,raw,mean excess noise,6.91,6.13,0.957,138
+mid G>20 | log density,raw,log density,2.264,4.853,0.913,138
+mid G>20 | mean parallax,raw,mean parallax,11.058,7.641,0.816,174
+mid G>20 | mean G,raw,mean G,4.098,5.377,0.956,136
+mid G>20 | mean BP-RP,raw,mean BP-RP,1.445,5.319,0.545,88
+mid G>20 | PM dispersion,raw,PM dispersion,3.267,6.652,1.0,120
+mid G>20 | PM kurtosis,raw,PM kurtosis,18.645,9.492,0.756,238
+mid G>20 | mean RUWE,raw,mean RUWE,4.794,5.358,0.928,138
+mid G>20 | mean excess noise,raw,mean excess noise,5.976,6.694,0.891,110
+mid blue | log density,raw,log density,5.959,5.544,0.812,192
+mid blue | mean parallax,raw,mean parallax,10.84,7.085,0.908,174
+mid blue | mean G,raw,mean G,12.196,8.925,0.744,242
+mid blue | mean BP-RP,raw,mean BP-RP,0.153,4.518,0.812,64
+mid blue | PM dispersion,raw,PM dispersion,6.938,6.964,0.982,112
+mid blue | PM kurtosis,raw,PM kurtosis,26.299,14.801,0.864,280
+mid blue | mean RUWE,raw,mean RUWE,3.335,4.745,0.718,156
+mid blue | mean excess noise,raw,mean excess noise,10.913,8.46,0.833,252
+mid red | log density,raw,log density,3.866,6.63,0.986,142
+mid red | mean parallax,raw,mean parallax,8.186,8.091,0.961,206
+mid red | mean G,raw,mean G,4.565,7.845,0.625,96
+mid red | mean BP-RP,raw,mean BP-RP,10.341,7.019,0.761,226
+mid red | PM dispersion,raw,PM dispersion,0.242,5.335,1.0,72
+mid red | PM kurtosis,raw,PM kurtosis,14.988,8.774,0.756,238
+mid red | mean RUWE,raw,mean RUWE,5.092,6.536,0.822,146
+mid red | mean excess noise,raw,mean excess noise,3.628,6.359,0.846,78
+far all | log density,raw,log density,3.469,6.172,1.0,148
+far all | mean parallax,raw,mean parallax,4.735,6.862,1.0,92
+far all | mean G,raw,mean G,6.367,5.586,0.986,148
+far all | mean BP-RP,raw,mean BP-RP,6.292,6.944,0.813,150
+far all | PM dispersion,raw,PM dispersion,7.033,6.976,1.0,108
+far all | PM kurtosis,raw,PM kurtosis,20.925,13.119,0.708,308
+far all | mean RUWE,raw,mean RUWE,8.668,6.933,0.771,140
+far all | mean excess noise,raw,mean excess noise,5.507,6.399,0.921,152
+far G<16 | log density,raw,log density,4.566,6.916,1.0,150
+far G<16 | mean parallax,raw,mean parallax,2.687,4.949,0.796,98
+far G<16 | mean G,raw,mean G,2.791,4.393,0.689,148
+far G<16 | mean BP-RP,raw,mean BP-RP,15.106,7.666,0.923,182
+far G<16 | PM dispersion,raw,PM dispersion,8.863,6.62,0.857,210
+far G<16 | PM kurtosis,raw,PM kurtosis,19.48,8.867,0.817,284
+far G<16 | mean RUWE,raw,mean RUWE,7.586,5.809,0.684,152
+far G<16 | mean excess noise,raw,mean excess noise,4.882,5.66,0.6,140
+far G16-18 | log density,raw,log density,2.995,5.029,0.944,144
+far G16-18 | mean parallax,raw,mean parallax,0.592,4.933,0.724,58
+far G16-18 | mean G,raw,mean G,5.06,5.742,0.645,152
+far G16-18 | mean BP-RP,raw,mean BP-RP,10.173,7.382,0.919,198
+far G16-18 | PM dispersion,raw,PM dispersion,4.172,6.69,0.967,120
+far G16-18 | PM kurtosis,raw,PM kurtosis,11.258,8.764,0.817,252
+far G16-18 | mean RUWE,raw,mean RUWE,4.092,5.283,0.818,154
+far G16-18 | mean excess noise,raw,mean excess noise,7.197,6.669,0.962,158
+far G18-20 | log density,raw,log density,6.386,7.441,0.951,206
+far G18-20 | mean parallax,raw,mean parallax,5.75,6.393,0.949,78
+far G18-20 | mean G,raw,mean G,3.775,6.265,0.803,152
+far G18-20 | mean BP-RP,raw,mean BP-RP,6.418,6.646,0.881,134
+far G18-20 | PM dispersion,raw,PM dispersion,4.977,6.635,0.982,112
+far G18-20 | PM kurtosis,raw,PM kurtosis,14.494,9.171,0.783,322
+far G18-20 | mean RUWE,raw,mean RUWE,8.377,6.336,0.84,162
+far G18-20 | mean excess noise,raw,mean excess noise,5.164,6.153,0.914,162
+far G>20 | log density,raw,log density,5.466,6.122,0.935,186
+far G>20 | mean parallax,raw,mean parallax,5.369,8.5,0.97,66
+far G>20 | mean G,raw,mean G,6.635,7.532,0.971,138
+far G>20 | mean BP-RP,raw,mean BP-RP,-0.744,4.061,0.65,40
+far G>20 | PM dispersion,raw,PM dispersion,6.051,6.655,0.983,116
+far G>20 | PM kurtosis,raw,PM kurtosis,22.582,12.73,0.681,276
+far G>20 | mean RUWE,raw,mean RUWE,8.836,7.649,0.852,122
+far G>20 | mean excess noise,raw,mean excess noise,11.751,7.061,0.886,140
+far blue | log density,raw,log density,7.555,6.371,0.848,198
+far blue | mean parallax,raw,mean parallax,8.232,7.347,0.657,198
+far blue | mean G,raw,mean G,10.657,9.194,0.796,206
+far blue | mean BP-RP,raw,mean BP-RP,0.725,5.72,0.875,64
+far blue | PM dispersion,raw,PM dispersion,8.269,8.046,0.953,170
+far blue | PM kurtosis,raw,PM kurtosis,15.53,9.548,0.795,224
+far blue | mean RUWE,raw,mean RUWE,5.462,6.154,0.831,130
+far blue | mean excess noise,raw,mean excess noise,16.617,8.766,0.902,204
+far red | log density,raw,log density,3.409,5.466,0.987,150
+far red | mean parallax,raw,mean parallax,4.855,6.827,1.0,86
+far red | mean G,raw,mean G,4.844,5.497,0.967,122
+far red | mean BP-RP,raw,mean BP-RP,9.119,7.528,0.853,150
+far red | PM dispersion,raw,PM dispersion,2.257,6.51,0.981,104
+far red | PM kurtosis,raw,PM kurtosis,35.502,13.755,0.715,316
+far red | mean RUWE,raw,mean RUWE,2.94,5.247,0.884,86
+far red | mean excess noise,raw,mean excess noise,4.629,5.922,0.941,136
+all | log density,resid8,log density,4.934,5.797,0.816,174
+all | mean G,resid8,mean G,4.837,5.624,0.905,148
+all | mean BP-RP,resid8,mean BP-RP,6.116,5.536,0.693,176
+all | scanning law (obs/src),resid8,scanning law (obs/src),10.124,5.9,0.924,238
+all | mean RUWE,resid8,mean RUWE,7.829,5.836,0.829,152
+all | mean excess noise,resid8,mean excess noise,8.22,5.543,0.875,192
+near all | log density,resid8,log density,5.924,6.017,0.772,158
+near all | mean parallax,resid8,mean parallax,6.352,6.619,0.741,170
+near all | mean G,resid8,mean G,5.916,6.163,0.903,144
+near all | mean BP-RP,resid8,mean BP-RP,4.403,5.669,0.932,176
+near all | PM dispersion,resid8,PM dispersion,10.816,7.715,0.745,220
+near all | PM kurtosis,resid8,PM kurtosis,8.74,5.57,0.833,228
+near all | mean RUWE,resid8,mean RUWE,6.829,6.46,0.887,194
+near all | mean excess noise,resid8,mean excess noise,7.864,7.352,0.8,220
+near G<16 | log density,resid8,log density,4.391,5.581,0.736,144
+near G<16 | mean parallax,resid8,mean parallax,7.801,7.05,0.667,144
+near G<16 | mean G,resid8,mean G,7.727,6.496,0.886,158
+near G<16 | mean BP-RP,resid8,mean BP-RP,8.018,7.757,0.761,184
+near G<16 | PM dispersion,resid8,PM dispersion,7.309,6.689,0.709,172
+near G<16 | PM kurtosis,resid8,PM kurtosis,6.43,5.948,0.704,162
+near G<16 | mean RUWE,resid8,mean RUWE,8.346,5.509,0.791,172
+near G<16 | mean excess noise,resid8,mean excess noise,8.568,7.004,0.698,172
+near G16-18 | log density,resid8,log density,2.647,4.769,0.676,136
+near G16-18 | mean parallax,resid8,mean parallax,8.459,6.143,0.651,166
+near G16-18 | mean G,resid8,mean G,4.008,5.136,0.729,140
+near G16-18 | mean BP-RP,resid8,mean BP-RP,13.059,5.757,0.656,180
+near G16-18 | PM dispersion,resid8,PM dispersion,6.239,5.44,0.766,154
+near G16-18 | PM kurtosis,resid8,PM kurtosis,3.41,5.141,0.58,176
+near G16-18 | mean RUWE,resid8,mean RUWE,6.721,7.711,0.703,148
+near G16-18 | mean excess noise,resid8,mean excess noise,6.854,6.177,0.766,154
+near G18-20 | log density,resid8,log density,5.672,5.753,0.723,166
+near G18-20 | mean parallax,resid8,mean parallax,7.875,8.377,0.688,154
+near G18-20 | mean G,resid8,mean G,8.811,7.234,0.793,222
+near G18-20 | mean BP-RP,resid8,mean BP-RP,11.461,8.969,0.902,184
+near G18-20 | PM dispersion,resid8,PM dispersion,7.956,6.491,0.763,194
+near G18-20 | PM kurtosis,resid8,PM kurtosis,8.048,6.156,0.736,212
+near G18-20 | mean RUWE,resid8,mean RUWE,7.874,5.62,0.929,198
+near G18-20 | mean excess noise,resid8,mean excess noise,9.093,5.675,0.818,154
+near G>20 | log density,resid8,log density,5.612,5.527,0.763,152
+near G>20 | mean parallax,resid8,mean parallax,6.168,6.618,0.865,104
+near G>20 | mean G,resid8,mean G,13.124,7.772,0.861,216
+near G>20 | mean BP-RP,resid8,mean BP-RP,7.155,6.633,0.906,128
+near G>20 | PM dispersion,resid8,PM dispersion,6.284,5.248,0.762,160
+near G>20 | PM kurtosis,resid8,PM kurtosis,8.27,6.533,0.765,204
+near G>20 | mean RUWE,resid8,mean RUWE,3.969,5.333,0.789,142
+near G>20 | mean excess noise,resid8,mean excess noise,6.768,6.064,0.857,168
+near blue | log density,resid8,log density,5.405,6.132,0.519,154
+near blue | mean parallax,resid8,mean parallax,5.558,6.197,0.381,194
+near blue | mean G,resid8,mean G,6.191,5.612,0.766,188
+near blue | mean BP-RP,resid8,mean BP-RP,8.719,8.049,0.711,180
+near blue | PM dispersion,resid8,PM dispersion,8.317,7.228,0.737,198
+near blue | PM kurtosis,resid8,PM kurtosis,8.205,6.169,0.8,220
+near blue | mean RUWE,resid8,mean RUWE,6.258,6.451,0.935,184
+near blue | mean excess noise,resid8,mean excess noise,8.004,6.594,0.744,180
+near red | log density,resid8,log density,5.42,6.829,0.667,192
+near red | mean parallax,resid8,mean parallax,6.067,6.444,0.685,178
+near red | mean G,resid8,mean G,6.093,5.053,0.822,146
+near red | mean BP-RP,resid8,mean BP-RP,5.505,6.509,0.759,166
+near red | PM dispersion,resid8,PM dispersion,13.867,8.082,0.78,254
+near red | PM kurtosis,resid8,PM kurtosis,8.816,6.61,0.875,192
+near red | mean RUWE,resid8,mean RUWE,9.795,6.792,0.815,184
+near red | mean excess noise,resid8,mean excess noise,4.099,6.416,0.885,156
+mid all | log density,resid8,log density,4.831,5.303,0.636,176
+mid all | mean parallax,resid8,mean parallax,5.755,6.23,0.902,102
+mid all | mean G,resid8,mean G,5.937,5.092,0.779,136
+mid all | mean BP-RP,resid8,mean BP-RP,8.519,7.159,0.776,196
+mid all | PM dispersion,resid8,PM dispersion,4.129,5.27,0.724,116
+mid all | PM kurtosis,resid8,PM kurtosis,12.958,6.712,0.676,204
+mid all | mean RUWE,resid8,mean RUWE,6.151,6.694,0.788,208
+mid all | mean excess noise,resid8,mean excess noise,4.392,5.545,0.952,166
+mid G<16 | log density,resid8,log density,3.737,4.868,0.519,162
+mid G<16 | mean parallax,resid8,mean parallax,5.804,7.964,0.757,148
+mid G<16 | mean G,resid8,mean G,7.183,5.926,0.586,174
+mid G<16 | mean BP-RP,resid8,mean BP-RP,4.238,4.902,0.779,154
+mid G<16 | PM dispersion,resid8,PM dispersion,5.906,5.139,0.621,116
+mid G<16 | PM kurtosis,resid8,PM kurtosis,8.764,6.816,0.67,206
+mid G<16 | mean RUWE,resid8,mean RUWE,3.79,5.447,0.686,140
+mid G<16 | mean excess noise,resid8,mean excess noise,2.751,5.11,0.7,100
+mid G16-18 | log density,resid8,log density,4.161,4.654,0.662,148
+mid G16-18 | mean parallax,resid8,mean parallax,2.748,4.634,0.763,118
+mid G16-18 | mean G,resid8,mean G,3.978,5.121,0.621,132
+mid G16-18 | mean BP-RP,resid8,mean BP-RP,6.255,6.195,0.7,160
+mid G16-18 | PM dispersion,resid8,PM dispersion,5.662,5.701,0.734,128
+mid G16-18 | PM kurtosis,resid8,PM kurtosis,8.355,5.924,0.515,194
+mid G16-18 | mean RUWE,resid8,mean RUWE,6.839,5.472,0.747,174
+mid G16-18 | mean excess noise,resid8,mean excess noise,8.592,5.777,0.828,174
+mid G18-20 | log density,resid8,log density,5.192,5.065,0.605,162
+mid G18-20 | mean parallax,resid8,mean parallax,5.286,7.437,0.742,132
+mid G18-20 | mean G,resid8,mean G,8.436,6.29,0.611,190
+mid G18-20 | mean BP-RP,resid8,mean BP-RP,2.993,5.087,0.698,126
+mid G18-20 | PM dispersion,resid8,PM dispersion,4.131,4.785,0.561,132
+mid G18-20 | PM kurtosis,resid8,PM kurtosis,6.683,5.65,0.708,212
+mid G18-20 | mean RUWE,resid8,mean RUWE,6.032,6.228,0.79,162
+mid G18-20 | mean excess noise,resid8,mean excess noise,3.674,5.152,0.839,124
+mid G>20 | log density,resid8,log density,3.823,5.288,0.563,142
+mid G>20 | mean parallax,resid8,mean parallax,8.08,6.582,0.635,170
+mid G>20 | mean G,resid8,mean G,7.405,6.466,0.753,178
+mid G>20 | mean BP-RP,resid8,mean BP-RP,2.429,4.507,0.592,142
+mid G>20 | PM dispersion,resid8,PM dispersion,9.111,5.776,0.622,164
+mid G>20 | PM kurtosis,resid8,PM kurtosis,10.706,6.661,0.678,236
+mid G>20 | mean RUWE,resid8,mean RUWE,5.176,5.406,0.789,142
+mid G>20 | mean excess noise,resid8,mean excess noise,6.927,6.418,0.961,154
+mid blue | log density,resid8,log density,6.994,5.649,0.642,212
+mid blue | mean parallax,resid8,mean parallax,10.363,6.626,0.8,180
+mid blue | mean G,resid8,mean G,13.165,7.203,0.81,232
+mid blue | mean BP-RP,resid8,mean BP-RP,6.466,5.603,0.824,136
+mid blue | PM dispersion,resid8,PM dispersion,4.293,4.835,0.692,182
+mid blue | PM kurtosis,resid8,PM kurtosis,15.313,9.995,0.819,276
+mid blue | mean RUWE,resid8,mean RUWE,9.882,6.333,0.687,198
+mid blue | mean excess noise,resid8,mean excess noise,18.007,8.043,0.829,258
+mid red | log density,resid8,log density,2.948,4.739,0.577,142
+mid red | mean parallax,resid8,mean parallax,5.769,7.254,0.758,124
+mid red | mean G,resid8,mean G,7.419,6.468,0.608,158
+mid red | mean BP-RP,resid8,mean BP-RP,3.963,5.872,0.704,142
+mid red | PM dispersion,resid8,PM dispersion,4.362,5.77,0.639,144
+mid red | PM kurtosis,resid8,PM kurtosis,9.492,6.794,0.646,198
+mid red | mean RUWE,resid8,mean RUWE,7.807,6.403,0.826,218
+mid red | mean excess noise,resid8,mean excess noise,6.083,5.363,0.8,140
+far all | log density,resid8,log density,4.369,4.595,0.772,158
+far all | mean parallax,resid8,mean parallax,5.357,5.962,0.93,114
+far all | mean G,resid8,mean G,7.946,6.059,0.8,210
+far all | mean BP-RP,resid8,mean BP-RP,3.165,4.949,0.746,126
+far all | PM dispersion,resid8,PM dispersion,5.095,4.757,0.672,134
+far all | PM kurtosis,resid8,PM kurtosis,12.403,7.363,0.737,228
+far all | mean RUWE,resid8,mean RUWE,6.36,6.366,0.882,170
+far all | mean excess noise,resid8,mean excess noise,7.469,6.105,0.885,174
+far G<16 | log density,resid8,log density,5.671,5.735,0.716,148
+far G<16 | mean parallax,resid8,mean parallax,6.268,7.663,0.689,180
+far G<16 | mean G,resid8,mean G,3.451,4.701,0.667,162
+far G<16 | mean BP-RP,resid8,mean BP-RP,9.916,6.485,0.798,208
+far G<16 | PM dispersion,resid8,PM dispersion,4.748,4.819,0.647,170
+far G<16 | PM kurtosis,resid8,PM kurtosis,11.438,7.349,0.691,272
+far G<16 | mean RUWE,resid8,mean RUWE,5.679,6.634,0.619,168
+far G<16 | mean excess noise,resid8,mean excess noise,10.979,8.753,0.629,194
+far G16-18 | log density,resid8,log density,6.704,7.857,0.753,146
+far G16-18 | mean parallax,resid8,mean parallax,4.364,5.116,0.734,128
+far G16-18 | mean G,resid8,mean G,6.065,5.431,0.662,148
+far G16-18 | mean BP-RP,resid8,mean BP-RP,9.163,7.357,0.85,214
+far G16-18 | PM dispersion,resid8,PM dispersion,5.21,6.204,0.766,128
+far G16-18 | PM kurtosis,resid8,PM kurtosis,17.609,9.802,0.688,224
+far G16-18 | mean RUWE,resid8,mean RUWE,6.006,6.292,0.755,196
+far G16-18 | mean excess noise,resid8,mean excess noise,4.931,5.152,0.767,146
+far G18-20 | log density,resid8,log density,2.865,4.909,0.731,156
+far G18-20 | mean parallax,resid8,mean parallax,6.434,4.714,0.83,106
+far G18-20 | mean G,resid8,mean G,6.455,5.616,0.78,164
+far G18-20 | mean BP-RP,resid8,mean BP-RP,4.704,5.691,0.775,160
+far G18-20 | PM dispersion,resid8,PM dispersion,7.295,5.936,0.7,180
+far G18-20 | PM kurtosis,resid8,PM kurtosis,8.276,7.54,0.676,204
+far G18-20 | mean RUWE,resid8,mean RUWE,8.573,5.499,0.844,180
+far G18-20 | mean excess noise,resid8,mean excess noise,5.697,5.447,0.649,148
+far G>20 | log density,resid8,log density,4.312,5.136,0.667,126
+far G>20 | mean parallax,resid8,mean parallax,6.684,5.857,0.938,96
+far G>20 | mean G,resid8,mean G,10.108,8.441,0.861,202
+far G>20 | mean BP-RP,resid8,mean BP-RP,4.571,5.023,0.656,122
+far G>20 | PM dispersion,resid8,PM dispersion,4.023,5.258,0.647,136
+far G>20 | PM kurtosis,resid8,PM kurtosis,4.47,5.187,0.6,170
+far G>20 | mean RUWE,resid8,mean RUWE,4.458,5.216,0.784,148
+far G>20 | mean excess noise,resid8,mean excess noise,5.987,5.992,0.741,170
+far blue | log density,resid8,log density,10.418,6.649,0.714,196
+far blue | mean parallax,resid8,mean parallax,7.37,5.947,0.688,160
+far blue | mean G,resid8,mean G,8.808,7.605,0.795,224
+far blue | mean BP-RP,resid8,mean BP-RP,7.143,6.046,0.842,190
+far blue | PM dispersion,resid8,PM dispersion,6.187,5.725,0.667,114
+far blue | PM kurtosis,resid8,PM kurtosis,6.952,5.892,0.667,204
+far blue | mean RUWE,resid8,mean RUWE,5.294,5.318,0.778,162
+far blue | mean excess noise,resid8,mean excess noise,6.879,7.407,0.86,172
+far red | log density,resid8,log density,4.713,5.627,0.692,130
+far red | mean parallax,resid8,mean parallax,3.187,5.177,0.882,102
+far red | mean G,resid8,mean G,4.732,5.411,0.787,122
+far red | mean BP-RP,resid8,mean BP-RP,3.917,4.744,0.685,146
+far red | PM dispersion,resid8,PM dispersion,4.427,5.334,0.77,174
+far red | PM kurtosis,resid8,PM kurtosis,14.178,7.124,0.733,210
+far red | mean RUWE,resid8,mean RUWE,6.677,5.212,0.79,162
+far red | mean excess noise,resid8,mean excess noise,4.897,4.923,0.857,168
