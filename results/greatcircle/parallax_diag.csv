@@ -1,0 +1,22 @@
+map,sig_raw,corr_with_scanlaw_polemap,R2_scan_templates,sig_after_templates
+near all | mean parallax,1.8,-0.1,0.19,1.1
+near G<16 | mean parallax,0.4,-0.1,0.14,-0.9
+near G16-18 | mean parallax,0.6,-0.04,0.15,1.2
+near G18-20 | mean parallax,2.0,-0.05,0.16,1.1
+near G>20 | mean parallax,1.4,-0.17,0.54,1.2
+near blue | mean parallax,-2.5,-0.1,0.07,-3.1
+near red | mean parallax,1.1,-0.1,0.2,0.7
+mid all | mean parallax,7.0,-0.09,0.16,6.4
+mid G<16 | mean parallax,11.3,-0.04,0.15,7.6
+mid G16-18 | mean parallax,6.0,-0.08,0.14,4.3
+mid G18-20 | mean parallax,4.7,-0.14,0.2,3.8
+mid G>20 | mean parallax,-0.9,-0.07,0.19,-2.6
+mid blue | mean parallax,3.6,-0.1,0.19,1.7
+mid red | mean parallax,6.5,-0.07,0.18,4.8
+far all | mean parallax,0.5,0.09,0.69,-0.6
+far G<16 | mean parallax,-3.2,0.07,0.15,-3.1
+far G16-18 | mean parallax,-2.4,0.19,0.47,-2.7
+far G18-20 | mean parallax,0.6,0.36,0.86,0.5
+far G>20 | mean parallax,-0.4,0.14,0.82,2.0
+far blue | mean parallax,-0.2,0.03,0.35,-0.3
+far red | mean parallax,0.4,0.09,0.61,2.1
