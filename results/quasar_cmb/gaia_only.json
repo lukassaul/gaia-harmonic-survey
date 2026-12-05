@@ -1,0 +1,176 @@
+{
+ "expected_kinematic": 0.0046,
+ "cuts": [
+  {
+   "P_min": 0.5,
+   "G_max": 19,
+   "N": 136213,
+   "dipole": 0.0752,
+   "dir_lb": [
+    290,
+    47
+   ],
+   "dipole_ecl": 0.0763,
+   "dir_ecl": [
+    290,
+    45
+   ],
+   "noise95": 0.0115,
+   "ang_cmb": 17,
+   "ang_ncp": 105,
+   "even_odd": 3.89
+  },
+  {
+   "P_min": 0.5,
+   "G_max": 20,
+   "N": 590380,
+   "dipole": 0.1108,
+   "dir_lb": [
+    310,
+    50
+   ],
+   "dipole_ecl": 0.1122,
+   "dir_ecl": [
+    309,
+    48
+   ],
+   "noise95": 0.0055,
+   "ang_cmb": 30,
+   "ang_ncp": 103,
+   "even_odd": 2.35
+  },
+  {
+   "P_min": 0.5,
+   "G_max": 21,
+   "N": 1858433,
+   "dipole": 0.292,
+   "dir_lb": [
+    345,
+    44
+   ],
+   "dipole_ecl": 0.2936,
+   "dir_ecl": [
+    343,
+    43
+   ],
+   "noise95": 0.0031,
+   "ang_cmb": 54,
+   "ang_ncp": 100,
+   "even_odd": 2.07
+  },
+  {
+   "P_min": 0.8,
+   "G_max": 19,
+   "N": 85807,
+   "dipole": 0.0941,
+   "dir_lb": [
+    259,
+    40
+   ],
+   "dipole_ecl": 0.0972,
+   "dir_ecl": [
+    262,
+    37
+   ],
+   "noise95": 0.0145,
+   "ang_cmb": 9,
+   "ang_ncp": 102,
+   "even_odd": 5.01
+  },
+  {
+   "P_min": 0.8,
+   "G_max": 20,
+   "N": 272331,
+   "dipole": 0.1195,
+   "dir_lb": [
+    261,
+    45
+   ],
+   "dipole_ecl": 0.1237,
+   "dir_ecl": [
+    264,
+    41
+   ],
+   "noise95": 0.0081,
+   "ang_cmb": 4,
+   "ang_ncp": 99,
+   "even_odd": 5.07
+  },
+  {
+   "P_min": 0.8,
+   "G_max": 21,
+   "N": 418751,
+   "dipole": 0.1513,
+   "dir_lb": [
+    266,
+    64
+   ],
+   "dipole_ecl": 0.1528,
+   "dir_ecl": [
+    270,
+    60
+   ],
+   "noise95": 0.0066,
+   "ang_cmb": 16,
+   "ang_ncp": 85,
+   "even_odd": 7.26
+  },
+  {
+   "P_min": 0.9,
+   "G_max": 19,
+   "N": 85807,
+   "dipole": 0.0941,
+   "dir_lb": [
+    259,
+    40
+   ],
+   "dipole_ecl": 0.0972,
+   "dir_ecl": [
+    262,
+    37
+   ],
+   "noise95": 0.0145,
+   "ang_cmb": 9,
+   "ang_ncp": 102,
+   "even_odd": 5.01
+  },
+  {
+   "P_min": 0.9,
+   "G_max": 20,
+   "N": 272331,
+   "dipole": 0.1195,
+   "dir_lb": [
+    261,
+    45
+   ],
+   "dipole_ecl": 0.1237,
+   "dir_ecl": [
+    264,
+    41
+   ],
+   "noise95": 0.0081,
+   "ang_cmb": 4,
+   "ang_ncp": 99,
+   "even_odd": 5.07
+  },
+  {
+   "P_min": 0.9,
+   "G_max": 21,
+   "N": 418751,
+   "dipole": 0.1513,
+   "dir_lb": [
+    266,
+    64
+   ],
+   "dipole_ecl": 0.1528,
+   "dir_ecl": [
+    270,
+    60
+   ],
+   "noise95": 0.0066,
+   "ang_cmb": 16,
+   "ang_ncp": 85,
+   "even_odd": 7.26
+  }
+ ]
+}
