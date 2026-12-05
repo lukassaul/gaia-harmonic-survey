@@ -1,0 +1,4 @@
+sample,n_objects,score_raw,plane_aligned_frac,score_latitude_removed,top_poles_after
+"agn_cross_id quasars (1.6M, level 4)",1614173,0.8,0.83,-1.9,"(275,20) z=3.0, (224,64) z=3.0, (125,25) z=2.9, (224,40) z=2.6, (147,4) z=2.5"
+"Specmod quasar candidates, all (level 5)",2553394,1.0,0.53,3.1,"(357,70) z=6.4, (310,54) z=5.7, (63,58) z=4.7, (281,9) z=4.4, (330,65) z=4.2"
+"Specmod quasar candidates, G>19 (level 5)",2373117,1.8,0.57,2.8,"(2,70) z=5.7, (352,68) z=5.6, (310,54) z=5.4, (316,59) z=4.5, (63,58) z=4.2"
