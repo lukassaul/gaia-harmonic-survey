@@ -5,3 +5,4 @@ __pycache__/
 data/**/*.csv
 results/battery/maps_scalar.npz
 results/battery_dr4/maps_scalar.npz
+results/video/*.mp4
