@@ -18,3 +18,10 @@ Conclusion: agn_cross_id is not uniform enough for an Ellis–Baldwin / CMB-anom
 - Caveat: the 'joint' label needs Allosmod agreement, and Allosmod uses astrometry (and possibly position), so this is not strictly
   free of proper-motion or position information.
 Next: forward-model a selection function (stellar density, scanning, dust) and fit the dipole jointly; compare with DR4.
+
+## Astrometric tiers and dust (05c_qsocand_astro_l4)
+- DSC-joint, G<20: dipole ~0.11 within 1-6° of the CMB direction for every parallax/PM significance cut -> not astrometrically
+  detectable stellar contamination. Looser label converges toward the same direction as the cuts tighten.
+- Counts correlate r = -0.84 with mean quasar BP-RP per pixel (reddening tracer, from 04_qso_l4). With colour as a template the
+  dipole falls to 0.04-0.06 and moves 26-37° from the CMB. Dust/reddening is the main driver; the colour tracer itself is noisy
+  and depends on the mix of quasar redshifts, so the residual (~9x kinematic) is not yet meaningful.
