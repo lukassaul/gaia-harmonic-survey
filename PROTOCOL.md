@@ -76,5 +76,6 @@ Comparison with known objects (catalogues of clusters, streams, dust maps, lens 
 ## Amendment log
 | Date | Commit | Change | Reason |
 |---|---|---|---|
+| 2026-12-05 | — | Owner approved section 7 (P1-P9 + generic rule) as final; DR4 opened after this commit. Battery code unchanged except for a release/path switch. | Start of DR4 confirmation |
 | 2026-12-04 | — | Section 7 replaced by DR4 prediction table + generic difference rule | Predictions derived from DR3 sky/instrument attributions |
 | 2026-12-03 | — | Added section 0: descriptive battery first; definition of "unexpected" deferred | Avoid hypothesis-driven drift (e.g. quasar focus) during exploration |
