@@ -6,6 +6,8 @@ SELECT GAIA_HEALPIX_INDEX(3, a.source_id) AS hpx3, COUNT(*) AS n,
   SUM((b.pmra-a.pmra)*(b.pmra-a.pmra)) AS s_dx2, SUM((b.pmdec-a.pmdec)*(b.pmdec-a.pmdec)) AS s_dy2,
   SUM(1/(a.pmra_error*a.pmra_error)) AS w3x, SUM(1/(a.pmdec_error*a.pmdec_error)) AS w3y,
   SUM((b.pmra-a.pmra)/(a.pmra_error*a.pmra_error)) AS wdx, SUM((b.pmdec-a.pmdec)/(a.pmdec_error*a.pmdec_error)) AS wdy,
+  SUM(b.parallax-a.parallax) AS s_dp, SUM((b.parallax-a.parallax)*(b.parallax-a.parallax)) AS s_dp2,
+  SUM(b.parallax) AS s_p4, SUM(a.parallax) AS s_p3,
   SUM(a.phot_g_mean_mag) AS s_g
 FROM gaiadr3.agn_cross_id AS q
 JOIN gaiadr4.dr3_neighbourhood AS x ON x.dr3_source_id = q.source_id
