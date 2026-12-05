@@ -4,3 +4,4 @@ __pycache__/
 *.fits
 data/**/*.csv
 results/battery/maps_scalar.npz
+results/battery_dr4/maps_scalar.npz

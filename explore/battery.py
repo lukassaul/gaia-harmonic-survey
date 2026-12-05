@@ -20,8 +20,9 @@ from scipy.special import sph_harm_y
 from scipy.cluster.hierarchy import linkage, leaves_list
 import gaia_sht as g
 
-OUT = "results/battery"; os.makedirs(f"{OUT}/sheets", exist_ok=True)
-D = "data/dr3"; NS = 32; NPIX = 12 * NS**2; LMAX = 64; LV = 12
+REL = os.environ.get("RELEASE", "dr3")   # release switch (DR4 confirmation); analysis unchanged
+OUT = "results/battery" + ("" if REL == "dr3" else "_" + REL); os.makedirs(f"{OUT}/sheets", exist_ok=True)
+D = f"data/{REL}"; NS = 32; NPIX = 12 * NS**2; LMAX = 64; LV = 12
 TH, PH = g.nest2ang(NS, np.arange(NPIX))
 GT, GP = g.vec2ang(g.ang2vec(TH, PH) @ g.R_ICRS2GAL.T); BGAL = 90 - np.rad2deg(GT)
 

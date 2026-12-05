@@ -1,0 +1,109 @@
+{
+ "P1": {
+  "values": {
+   "dr3": {
+    "colour_contrast": -0.9320355355739594,
+    "f_ra": 0.29655698902340316,
+    "f_de": 0.2789918651467232
+   },
+   "dr4": {
+    "colour_contrast": -1.401719108223915,
+    "f_ra": 0.3499122993898754,
+    "f_de": 0.30641634320382005
+   }
+  },
+  "criterion": "strip bluer than neighbours with >=50% of DR3 contrast; both PM member fractions in 0.28-0.30 +/- 0.05",
+  "verdict": "PASS"
+ },
+ "P2": {
+  "values": {
+   "dr3": {
+    "bulge / Baade's window": true,
+    "anticentre / Perseus": true,
+    "Orion-Mon-CMa": true,
+    "Cygnus X": true,
+    "LMC": true,
+    "SMC": true
+   },
+   "dr4": {
+    "bulge / Baade's window": true,
+    "anticentre / Perseus": true,
+    "Orion-Mon-CMa": true,
+    "Cygnus X": true,
+    "LMC": true,
+    "SMC": true
+   }
+  },
+  "criterion": "each named region among the 25 densest cells of |z|>8 outliers in the shared-mode residuals OR the folded odd parts (as written in section 7)",
+  "verdict": "PASS"
+ },
+ "P3": {
+  "values": {
+   "mode1": {
+    "best_corr": 0.903,
+    "dr4_mode": 1,
+    "var_dr3": 0.205,
+    "var_dr4": 0.262
+   },
+   "mode2": {
+    "best_corr": 0.887,
+    "dr4_mode": 2,
+    "var_dr3": 0.15,
+    "var_dr4": 0.149
+   },
+   "mode5": {
+    "best_corr": 0.613,
+    "dr4_mode": 5,
+    "var_dr3": 0.073,
+    "var_dr4": 0.071
+   }
+  },
+  "criterion": "each of DR3 modes 1,2,5 matched by a DR4 mode with |r| > 0.8",
+  "verdict": "FAIL"
+ },
+ "P4": {
+  "values": {
+   "dr3_mode7_best_corr_in_dr4": 0.511,
+   "dr4_mode": 6,
+   "scanning_law_map_corr_dr3_dr4": 0.772
+  },
+  "criterion": "best |r| between DR3 mode 7 and any DR4 mode < 0.5",
+  "verdict": "FAIL"
+ },
+ "P5": {
+  "values": {
+   "lowl_power_ratio_dr4_dr3": 6.993,
+   "pattern_corr": 0.3,
+   "corr_with_own_scanlaw_dr3": 0.331,
+   "corr_with_own_scanlaw_dr4": -0.226
+  },
+  "criterion": "far G>20 mean parallax: l=2-10 power ratio DR4/DR3 < 1 (smaller) and pattern corr < 0.9 (different shape) (operational)",
+  "verdict": "FAIL"
+ },
+ "P6": {
+  "values": {
+   "lowl_power_ratio_dr4_dr3": 5.175,
+   "pattern_corr": 0.64,
+   "corr_with_own_scanlaw_dr3": -0.224,
+   "corr_with_own_scanlaw_dr4": 0.239
+  },
+  "criterion": "near G>20 mean parallax: l=2-10 power ratio DR4/DR3 < 1 (weaker) (operational)",
+  "verdict": "FAIL"
+ },
+ "P7": {
+  "verdict": "PENDING",
+  "note": "needs DR4 quasar aggregate (gaia_crf4 query not yet run)"
+ },
+ "P8": {
+  "verdict": "PENDING",
+  "note": "needs DR4 quasar aggregate (gaia_crf4 query not yet run)"
+ },
+ "P9": {
+  "verdict": "PENDING",
+  "note": "needs DR4 quasar aggregate (gaia_crf4 query not yet run)"
+ },
+ "generic_rule": {
+  "n_flagged_features": 1529,
+  "n_maps_with_flags": 157
+ }
+}
