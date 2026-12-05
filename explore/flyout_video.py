@@ -15,7 +15,8 @@ Vg = np.stack([np.cos(b)*np.cos(l), np.cos(b)*np.sin(l), np.sin(b)], -1)[inside]
 def lut(level):
     ns = 2**level; t, p = g.nest2ang(ns, np.arange(12*ns*ns)); return cKDTree(g.ang2vec(t, p)).query(Vi)[1]
 L6, L5 = lut(6), lut(5)
-a = pd.read_csv(f"data/{REL}/09a_shells_l6.csv.gz"); z = pd.read_csv(f"data/{REL}/09b_zshells_l5.csv.gz")
+SH = os.environ.get("SHELLS", "09a_shells_l6"); TAG = "" if SH == "09a_shells_l6" else "_clean"
+a = pd.read_csv(f"data/{REL}/{SH}.csv.gz"); z = pd.read_csv(f"data/{REL}/09b_zshells_l5.csv.gz")
 def cube(df, key, pix, npix, lo, hi, w="n"):
     k = (df[key].astype(int) - lo).values; ok = (k >= 0) & (k <= hi - lo); M = np.zeros((hi - lo + 1, npix))
     np.add.at(M, (k[ok], df[pix].astype(int).values[ok]), df[w].values[ok]); return M
@@ -28,7 +29,7 @@ def frame_act1(t):  # t: continuous shell index from the near end
     v = np.log1p(n); top = max(np.percentile(v[v > 0], 99.7) if (v > 0).any() else 1, np.log1p(1.0)); v = np.clip(v/top, 0, 1)
     rgb = cmap(np.clip((c - 0.6)/1.8, 0, 1))[:, :3] * v[:, None]**0.8
     img = np.zeros((IH, IW, 3)); img[inside] = rgb[L6]; plx = 10**((i + LB[0] + 0.5)/20)
-    return img, f"parallax {plx:,.2f} mas   ·   distance ≈ {1000/plx:,.0f} pc", f"{int(n.sum()):,} stars in this shell   (parallax/error > 5)"
+    return img, f"parallax {plx:,.2f} mas   ·   distance ≈ {1000/plx:,.0f} pc", f"{int(n.sum()):,} stars in this shell   (parallax/error > 5{', RUWE < 1.4' if TAG else ''})"
 def frame_act2(t):
     i = ZB[1] - ZB[0] - t; i0 = int(np.floor(i)); f = i - i0; i1 = min(i0 + 1, ZC.shape[0] - 1); n = (1 - f)*ZC[i0] + f*ZC[i1]
     nz = n > 0; v = np.zeros_like(n); lv = np.log(n[nz]); lo, hi = np.percentile(lv, [1, 99.5]); v[nz] = 0.2 + 0.8*np.clip((lv - lo)/(hi - lo + 1e-9), 0, 1)
@@ -63,4 +64,4 @@ def act2():
 encode("act1", act1()); encode("act2", act2())
 open(f"{OUT}/list.txt", "w").write("file 'act1.mp4'\nfile 'act2.mp4'\n")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{OUT}/list.txt", "-c", "copy", f"{OUT}/.tmp_full.mp4"], check=True)
-os.replace(f"{OUT}/.tmp_full.mp4", f"{OUT}/flyout_{REL}.mp4"); print("done", f"{OUT}/flyout_{REL}.mp4")
+os.replace(f"{OUT}/.tmp_full.mp4", f"{OUT}/flyout_{REL}{TAG}.mp4"); print("done", f"{OUT}/flyout_{REL}{TAG}.mp4")
